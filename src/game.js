@@ -12,6 +12,9 @@ import {
   drawWorldEvent,
   drawDeathGhost,
   renderFloor,
+  initAnimationPack,
+  hasAnimatedEnemy,
+  drawBiomeProps,
   drawHero,
   drawEnemy,
   drawEnemyBullet,
@@ -119,6 +122,7 @@ initCritterBank();
 loadDcssAtlas(import.meta.env.BASE_URL);
 loadNbAtlas(import.meta.env.BASE_URL);
 loadHeroAnimSheets(import.meta.env.BASE_URL);
+initAnimationPack(import.meta.env.BASE_URL, IS_MOBILE);
 bgm.probeExternal(import.meta.env.BASE_URL);
 
 // ---- Canvas setup (dynamically fits full screen on both portrait mobile & widescreen PC!) ----
@@ -451,14 +455,17 @@ function pollGamepad(dt = 0.016) {
   return { lx, ly, rx, ry, fire };
 }
 
-// ---- Boss Roster (4 Nano Banana HD Glowing Bosses + 2 Native 14-Frame Animated Bosses!) ----
+// ---- Boss Roster (9 Full 40-Frame Animated Epic Bosses!) ----
 const BOSS_ROSTER = [
   { id: "frostWraith", name: "💀 远古巫妖王 · 幽冥君主", spriteKey: "nb_lich_king", hpBase: 820, speed: 35, radius: 22, attackCd: 2.9 },
-  { id: "infernoSkull", name: "🐉 黄金炎龙皇 · 炽焰古龙", spriteKey: "nb_gold_dragon", hpBase: 1180, speed: 34, radius: 25, attackCd: 2.6 },
-  { id: "abyssEye", name: "🌌 深渊触手王 · 虚空古神", spriteKey: "nb_abyss_horror", hpBase: 1580, speed: 36, radius: 25, attackCd: 2.4 },
-  { id: "infernoSkull", name: "⚡ 雷霆魔像巨兽 · 等离子泰坦", spriteKey: "nb_thunder_golem", hpBase: 1980, speed: 37, radius: 24, attackCd: 2.4 },
+  { id: "infernoSkull", name: "🩸 血冠圣殿泰坦 · 远古守卫", spriteKey: "cathedral_titan", hpBase: 1050, speed: 34, radius: 25, attackCd: 2.7 },
+  { id: "frostWraith", name: "❄️ 极寒冰脊龙皇 · 永冬霸主", spriteKey: "glacier_wyrm", hpBase: 1260, speed: 36, radius: 25, attackCd: 2.5 },
+  { id: "infernoSkull", name: "🐉 黄金炎龙皇 · 炽焰古龙", spriteKey: "nb_gold_dragon", hpBase: 1480, speed: 35, radius: 25, attackCd: 2.5 },
+  { id: "abyssEye", name: "🌌 深渊触手王 · 虚空古神", spriteKey: "nb_abyss_horror", hpBase: 1740, speed: 36, radius: 25, attackCd: 2.4 },
+  { id: "infernoSkull", name: "⚡ 雷霆魔像巨兽 · 等离子泰坦", spriteKey: "nb_thunder_golem", hpBase: 2020, speed: 37, radius: 24, attackCd: 2.4 },
   { id: "infernoSkull", name: "🔥 烈焰颅王 · 炎狱领主", spriteKey: "bossSkull", hpBase: 2380, speed: 39, radius: 22, attackCd: 2.3 },
-  { id: "abyssEye", name: "👁️ 深渊魔眼 · 虚空凝视者", spriteKey: "bossEye", hpBase: 2800, speed: 35, radius: 24, attackCd: 2.2 },
+  { id: "abyssEye", name: "👁️ 深渊魔眼 · 虚空凝视者", spriteKey: "bossEye", hpBase: 2680, speed: 36, radius: 24, attackCd: 2.2 },
+  { id: "abyssEye", name: "☀️ 蚀日六翼魔神 · 终焉圣裁", spriteKey: "eclipse_seraph", hpBase: 3050, speed: 38, radius: 26, attackCd: 2.1 },
 ];
 
 // ---- Game State ----
@@ -765,6 +772,19 @@ function tryCastUltimate() {
       spawnFx(FX_MODS.holyPillar, { x: tx, y: ty }, false);
       aoeSplash(tx, ty, 64 * p.areaMult, Math.round(88 * p.dmgMult), "#ffe885");
     }
+  } else if (p.classId === "lunar") {
+    healPlayer(45);
+    for (const e of targets) {
+      e.freeze = Math.max(e.freeze, 3.6);
+      dealDamage(e, Math.round(78 * p.dmgMult), "shadow");
+    }
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      const tx = p.x + Math.cos(ang) * 76;
+      const ty = p.y + Math.sin(ang) * 76;
+      spawnFx(FX_MODS.blackHole, { x: tx, y: ty }, false);
+      aoeSplash(tx, ty, 64 * p.areaMult, Math.round(92 * p.dmgMult), "#c4b5fd");
+    }
   } else {
     spawnFx(FX_MODS.sporeBurst, { x: p.x, y: p.y }, false);
     for (const e of targets) {
@@ -1013,28 +1033,41 @@ function firePrimaryBolt() {
   sfx.arcane();
 }
 
-// ---- Enemy Spawning (10 Native 14-Frame pixelfx Critters + 10 Nano Banana 3 HD Glowing Monsters!) ----
+// ---- Enemy Spawning (20 New Multi-Frame Animated Chapter/Elite Monsters + Classic Roster!) ----
 const MONSTER_POOL = [
+  // Chapter 0: Dark Stone Temple (暗影石殿)
+  { type: "reliquary_hound", biome: 0, role: "chaser", minWave: 1, hp: 34, speed: 38, dmg: 9, radius: 11, xp: 3 },
+  { type: "censor_scarab", biome: 0, role: "flanker", minWave: 1, hp: 28, speed: 44, dmg: 8, radius: 10, xp: 3 },
+  { type: "mosaic_cobra", biome: 0, role: "skirmisher", minWave: 2, hp: 44, speed: 35, dmg: 11, radius: 11, xp: 4, ranged: true },
+  { type: "temple_sentinel", biome: 0, role: "charger", minWave: 2, hp: 66, speed: 34, dmg: 14, radius: 13, xp: 5 },
+  { type: "cursed_knight", biome: 0, role: "charger", minWave: 3, hp: 88, speed: 38, dmg: 16, radius: 13, xp: 7 },
+  // Chapter 1: Winter Tundra (永冬冰原)
+  { type: "ice_wolf", biome: 1, role: "chaser", minWave: 1, hp: 36, speed: 42, dmg: 10, radius: 11, xp: 3 },
+  { type: "glacier_jelly", biome: 1, role: "flanker", minWave: 1, hp: 32, speed: 36, dmg: 9, radius: 11, xp: 3 },
+  { type: "winter_owl", biome: 1, role: "skirmisher", minWave: 2, hp: 48, speed: 38, dmg: 12, radius: 11, xp: 4, ranged: true },
+  { type: "frost_rammer", biome: 1, role: "charger", minWave: 2, hp: 70, speed: 37, dmg: 15, radius: 13, xp: 6 },
+  { type: "frost_wolf", biome: 1, role: "flanker", minWave: 3, hp: 86, speed: 46, dmg: 16, radius: 12, xp: 7 },
+  // Chapter 2: Lava Wastes (熔岩焦土)
+  { type: "cinder_boar", biome: 2, role: "chaser", minWave: 1, hp: 42, speed: 39, dmg: 11, radius: 12, xp: 3 },
+  { type: "basalt_bat", biome: 2, role: "flanker", minWave: 1, hp: 30, speed: 47, dmg: 10, radius: 10, xp: 3 },
+  { type: "ember_salamander", biome: 2, role: "skirmisher", minWave: 2, hp: 52, speed: 36, dmg: 13, radius: 12, xp: 5, ranged: true },
+  { type: "magma_crab", biome: 2, role: "charger", minWave: 2, hp: 78, speed: 33, dmg: 16, radius: 13, xp: 6 },
+  { type: "lava_salamander", biome: 2, role: "skirmisher", minWave: 3, hp: 92, speed: 37, dmg: 17, radius: 13, xp: 8, ranged: true },
+  // Chapter 3: Void Rift (虚空星渊)
+  { type: "rift_stalker", biome: 3, role: "chaser", minWave: 1, hp: 44, speed: 43, dmg: 12, radius: 11, xp: 4 },
+  { type: "void_mantis", biome: 3, role: "flanker", minWave: 1, hp: 40, speed: 48, dmg: 12, radius: 11, xp: 4 },
+  { type: "veil_wraith", biome: 3, role: "skirmisher", minWave: 2, hp: 56, speed: 38, dmg: 14, radius: 12, xp: 5, ranged: true },
+  { type: "null_weaver", biome: 3, role: "charger", minWave: 2, hp: 76, speed: 40, dmg: 16, radius: 13, xp: 6 },
+  { type: "void_medusa", biome: 3, role: "skirmisher", minWave: 3, hp: 96, speed: 35, dmg: 18, radius: 13, xp: 8, ranged: true },
+  // Classic Mix Fallback
   { type: "nb_magma_slime", minWave: 1, hp: 34, speed: 31, dmg: 9, radius: 11, xp: 2 },
-  { type: "slime", minWave: 1, hp: 30, speed: 30, dmg: 9, radius: 10, xp: 2 },
   { type: "nb_ice_bat", minWave: 1, hp: 24, speed: 46, dmg: 8, radius: 10, xp: 2 },
-  { type: "bat", minWave: 1, hp: 22, speed: 46, dmg: 8, radius: 9, xp: 2 },
-  { type: "frog", minWave: 1, hp: 36, speed: 35, dmg: 10, radius: 10, xp: 3 },
   { type: "nb_cursed_skull", minWave: 2, hp: 46, speed: 38, dmg: 12, radius: 11, xp: 4 },
-  { type: "snake", minWave: 2, hp: 42, speed: 39, dmg: 11, radius: 11, xp: 3 },
   { type: "nb_venom_spider", minWave: 2, hp: 48, speed: 42, dmg: 12, radius: 11, xp: 4 },
-  { type: "lavaSlime", minWave: 2, hp: 52, speed: 33, dmg: 13, radius: 11, xp: 4 },
   { type: "nb_frost_wraith", minWave: 3, hp: 52, speed: 38, dmg: 13, radius: 11, xp: 4 },
-  { type: "ghost", minWave: 3, hp: 48, speed: 37, dmg: 12, radius: 11, xp: 4 },
-  { type: "jellyfish", minWave: 3, hp: 55, speed: 31, dmg: 13, radius: 12, xp: 4 },
-  { type: "wisp", minWave: 3, hp: 38, speed: 45, dmg: 12, radius: 10, xp: 4 },
   { type: "nb_void_eye", minWave: 3, hp: 62, speed: 30, dmg: 14, radius: 12, xp: 5, ranged: true },
   { type: "nb_gargoyle", minWave: 4, hp: 74, speed: 37, dmg: 15, radius: 12, xp: 6 },
-  { type: "eyeball", minWave: 4, hp: 64, speed: 28, dmg: 14, radius: 12, xp: 5, ranged: true },
-  { type: "skull", minWave: 4, hp: 74, speed: 38, dmg: 16, radius: 12, xp: 6 },
   { type: "nb_vampire", minWave: 5, hp: 80, speed: 43, dmg: 17, radius: 12, xp: 7, ranged: true },
-  { type: "nb_thunder_golem", minWave: 5, hp: 96, speed: 34, dmg: 19, radius: 13, xp: 8 },
-  { type: "nb_abyss_horror", minWave: 6, hp: 105, speed: 36, dmg: 20, radius: 13, xp: 9, ranged: true },
 ];
 
 function spawnEnemy(forcedType = null) {
@@ -1045,29 +1078,25 @@ function spawnEnemy(forcedType = null) {
   const y = p.y + Math.sin(angle) * dist;
 
   const w = state.wave;
-  const avail = MONSTER_POOL.filter((m) => m.minWave <= w);
+  const curBiome = state.runMode === "endless" ? Math.min(3, Math.floor((w - 1) / 2)) : (state.chapter?.biome ?? 0);
+  const biomeAvail = MONSTER_POOL.filter((m) => m.biome === curBiome && m.minWave <= w);
+  const anyAvail = MONSTER_POOL.filter((m) => m.minWave <= w);
+  // 80% native animated chapter monsters, 20% cross-biome mix for high variety
+  const pool = biomeAvail.length > 0 && Math.random() < 0.8 ? biomeAvail : anyAvail;
   const spec = forcedType
-    ? MONSTER_POOL.find((m) => m.type === forcedType) || avail[0]
-    : avail[Math.floor(Math.random() * avail.length)];
+    ? MONSTER_POOL.find((m) => m.type === forcedType) || pool[0]
+    : pool[Math.floor(Math.random() * pool.length)];
 
   const chMult = (state.chapter?.hpMult || 1) * (state.difficulty?.hpMult || 1);
   const dmgMult = (state.chapter?.dmgMult || 1) * (state.difficulty?.dmgMult || 1);
   const spdMult = state.daily?.rule?.enemySpdMult || 1;
   const hp = Math.round(spec.hp * (1 + (w - 1) * 0.28) * chMult);
   // Assign tactical AI archetype (game-ai)
-  let aiRole = "chaser";
-  if (spec.ranged) {
-    aiRole = "skirmisher";
-  } else if (
-    w >= 2 &&
-    ["nb_gargoyle", "nb_thunder_golem", "nb_cursed_skull", "skull", "nb_magma_slime"].includes(spec.type) &&
-    Math.random() < 0.48
-  ) {
-    aiRole = "charger";
-  } else if (
-    ["nb_ice_bat", "bat", "snake", "nb_venom_spider", "wisp", "nb_frost_wraith", "ghost"].includes(spec.type)
-  ) {
-    aiRole = "flanker";
+  let aiRole = spec.role || "chaser";
+  if (!spec.role) {
+    if (spec.ranged) aiRole = "skirmisher";
+    else if (w >= 2 && ["nb_gargoyle", "nb_cursed_skull", "nb_magma_slime"].includes(spec.type) && Math.random() < 0.48) aiRole = "charger";
+    else if (["nb_ice_bat", "nb_venom_spider", "nb_frost_wraith"].includes(spec.type)) aiRole = "flanker";
   }
 
   state.enemies.push({
@@ -1651,6 +1680,11 @@ function killEnemy(enemy) {
       }
     }
   }
+  // Lunar Priestess passive: 30% chance on kill to heal +3 HP and gain +4% ult charge
+  if (p.classId === "lunar" && Math.random() < 0.3) {
+    healPlayer(3);
+    p.ultCharge = Math.min(100, (p.ultCharge || 0) + 4 * (p.ultRate || 1));
+  }
 
   // Distinct elemental death animations (throttled during mass kills for locked 60fps!)
   const el = enemy.lastHitElement;
@@ -1698,7 +1732,16 @@ function killEnemy(enemy) {
     }
   }
   if (state.deathGhosts.length < 18) {
-    state.deathGhosts.push({ x: enemy.x, y: enemy.y, boss: !!enemy.boss, color: enemy.boss ? "#ffe066" : "#d8a8ff", life: 0.34, maxLife: 0.34 });
+    state.deathGhosts.push({
+      x: enemy.x,
+      y: enemy.y,
+      boss: !!enemy.boss,
+      spriteKey: enemy.spriteKey || enemy.type,
+      flip: !!enemy.flip,
+      color: enemy.boss ? "#ffe066" : "#d8a8ff",
+      life: enemy.boss ? 0.65 : 0.42,
+      maxLife: enemy.boss ? 0.65 : 0.42,
+    });
   }
 
   sfx.hit();
@@ -2770,7 +2813,7 @@ function render() {
       drawVoidPortal(frame, painter, a, state.time);
     } else if (a.isCrystal) {
       drawBreakableCrystal(painter, a, state.time);
-    } else if (hasNbSprite(a.spriteKey || a.type)) {
+    } else if (hasAnimatedEnemy(a.spriteKey || a.type) || hasNbSprite(a.spriteKey || a.type)) {
       nbActors.push(a);
     } else {
       drawEnemy(frame, painter, a, state.time);
@@ -2790,12 +2833,15 @@ function render() {
   dctx.imageSmoothingEnabled = false;
   dctx.drawImage(lowCanvas, 0, 0, displayCanvas.width, displayCanvas.height);
 
+  // Draw sparse chapter landmark props from prop-atlas.png (purely visual)
+  drawBiomeProps(dctx, frame.ox, frame.oy, SCALE, biomeIdx);
+
   // Draw 5.0 World Events (Merchant / Shrine / ChestZone / Biome Mechanics) & Death Ghosts
   for (let i = 0; i < (state.worldEvents || []).length; i++) {
     drawWorldEvent(dctx, state.worldEvents[i], frame.ox, frame.oy, SCALE, state.time);
   }
   for (let i = 0; i < (state.deathGhosts || []).length; i++) {
-    drawDeathGhost(dctx, state.deathGhosts[i], frame.ox, frame.oy, SCALE);
+    drawDeathGhost(dctx, state.deathGhosts[i], frame.ox, frame.oy, SCALE, state.time);
   }
 
   // Draw crisp HD Nano Banana 3 heroes (4x4 animated sheets when available) & glowing monsters on displayCanvas!

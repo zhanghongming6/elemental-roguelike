@@ -1,0 +1,1462 @@
+{
+  "enemies": [
+    {
+      "id": "basalt_bat",
+      "name": "玄武岩蝠",
+      "english": "Basalt Bat",
+      "image": "monsters/atlases/basalt_bat.png",
+      "biome": "lava",
+      "role": "flanker",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/basalt_bat.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "censor_scarab",
+      "name": "焚香圣甲虫",
+      "english": "Censer Scarab",
+      "image": "monsters/atlases/censor_scarab.png",
+      "biome": "temple",
+      "role": "flanker",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/censor_scarab.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "cinder_boar",
+      "name": "炭脊野猪",
+      "english": "Cinder Boar",
+      "image": "monsters/atlases/cinder_boar.png",
+      "biome": "lava",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/cinder_boar.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "cursed_knight",
+      "name": "诅咒圣殿骑士（新增精英）",
+      "category": "怪物",
+      "image": "bonus/cursed_knight-sheet.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "pivot": [
+        40,
+        73
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 13,
+          "loop": false
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "ember_salamander",
+      "name": "余烬火螈",
+      "english": "Ember Frill",
+      "image": "monsters/atlases/ember_salamander.png",
+      "biome": "lava",
+      "role": "skirmisher",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/ember_salamander.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "frost_rammer",
+      "name": "寒角岩羊",
+      "english": "Glacial Ram",
+      "image": "monsters/atlases/frost_rammer.png",
+      "biome": "ice",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/frost_rammer.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "frost_wolf",
+      "name": "霜刃狼（新增精英）",
+      "category": "怪物",
+      "image": "bonus/frost_wolf-sheet.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "pivot": [
+        40,
+        73
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 13,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 13,
+          "loop": false
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "glacier_jelly",
+      "name": "冰穹游灯",
+      "english": "Glacier Jelly",
+      "image": "monsters/atlases/glacier_jelly.png",
+      "biome": "ice",
+      "role": "flanker",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/glacier_jelly.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "ice_wolf",
+      "name": "冰棘雪狼",
+      "english": "Frostspine Wolf",
+      "image": "monsters/atlases/ice_wolf.png",
+      "biome": "ice",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/ice_wolf.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "lava_salamander",
+      "name": "熔岩螈龙（新增）",
+      "category": "怪物",
+      "image": "bonus/lava_salamander-sheet.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "pivot": [
+        40,
+        73
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 13,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 13,
+          "loop": false
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "magma_crab",
+      "name": "熔炉巨钳",
+      "english": "Furnace Crab",
+      "image": "monsters/atlases/magma_crab.png",
+      "biome": "lava",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/magma_crab.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "mosaic_cobra",
+      "name": "琉金花眼蛇",
+      "english": "Mosaic Cobra",
+      "image": "monsters/atlases/mosaic_cobra.png",
+      "biome": "temple",
+      "role": "skirmisher",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/mosaic_cobra.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "null_weaver",
+      "name": "虚空织时蛛",
+      "english": "Null Weaver",
+      "image": "monsters/atlases/null_weaver.png",
+      "biome": "void",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/null_weaver.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "reliquary_hound",
+      "name": "遗匣猎犬",
+      "english": "Reliquary Hound",
+      "image": "monsters/atlases/reliquary_hound.png",
+      "biome": "temple",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/reliquary_hound.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "rift_stalker",
+      "name": "暮光逐影",
+      "english": "Rift Stalker",
+      "image": "monsters/atlases/rift_stalker.png",
+      "biome": "void",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/rift_stalker.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "temple_sentinel",
+      "name": "砂岩守门人",
+      "english": "Sandstone Sentinel",
+      "image": "monsters/atlases/temple_sentinel.png",
+      "biome": "temple",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/temple_sentinel.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "veil_wraith",
+      "name": "帷幕怨灵",
+      "english": "Veil Wraith",
+      "image": "monsters/atlases/veil_wraith.png",
+      "biome": "void",
+      "role": "skirmisher",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/veil_wraith.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "void_mantis",
+      "name": "裂隙镰螳",
+      "english": "Rift Mantis",
+      "image": "monsters/atlases/void_mantis.png",
+      "biome": "void",
+      "role": "flanker",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/void_mantis.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "void_medusa",
+      "name": "虚空幽瞳水母（新增）",
+      "category": "怪物",
+      "image": "bonus/void_medusa-sheet.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "pivot": [
+        40,
+        73
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 14,
+          "loop": false
+        },
+        "hit": {
+          "row": 3,
+          "frames": 8,
+          "fps": 13,
+          "loop": false
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "winter_owl",
+      "name": "霜角夜枭",
+      "english": "Rime Owl",
+      "image": "monsters/atlases/winter_owl.png",
+      "biome": "ice",
+      "role": "skirmisher",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "master": {
+        "image": "masters/winter_owl.png",
+        "frameWidth": 192,
+        "frameHeight": 192,
+        "pivot": [
+          96,
+          178
+        ]
+      },
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "cathedral_titan",
+      "name": "血冠圣殿泰坦（新增Boss）",
+      "category": "Boss",
+      "image": "boss-bonus/cathedral_titan.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "eclipse_seraph",
+      "name": "蚀日六翼魔神（新增Boss）",
+      "category": "Boss",
+      "image": "boss-bonus/eclipse_seraph.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        118
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "glacier_wyrm",
+      "name": "极寒冰脊龙皇（新增Boss）",
+      "category": "Boss",
+      "image": "boss-bonus/glacier_wyrm.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        117
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "bossEye",
+      "name": "深渊魔眼",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/bossEye.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "bossSkull",
+      "name": "烈焰颅王",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/bossSkull.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "nb_abyss_horror",
+      "name": "深渊触手王",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/nb_abyss_horror.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "nb_gold_dragon",
+      "name": "黄金炎龙皇",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/nb_gold_dragon.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "nb_lich_king",
+      "name": "远古巫妖王",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/nb_lich_king.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "nb_thunder_golem",
+      "name": "雷霆魔像巨兽",
+      "category": "Boss",
+      "image": "Boss-Expansion/native-bosses/nb_thunder_golem.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 7,
+          "loop": true
+        },
+        "move": {
+          "row": 1,
+          "frames": 8,
+          "fps": 11,
+          "loop": true
+        },
+        "attack": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "rage": {
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        "death": {
+          "row": 4,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      }
+    }
+  ],
+  "floors": [
+    {
+      "image": "maps/terrain/dark_stone_temple_01.png",
+      "size": 320,
+      "biome": "dark_stone_temple"
+    },
+    {
+      "image": "maps/terrain/winter_tundra_01.png",
+      "size": 320,
+      "biome": "winter_tundra"
+    },
+    {
+      "image": "maps/terrain/lava_wastes_01.png",
+      "size": 320,
+      "biome": "lava_wastes"
+    },
+    {
+      "image": "maps/terrain/void_rift_01.png",
+      "size": 320,
+      "biome": "void_rift"
+    }
+  ]
+}

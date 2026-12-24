@@ -232,6 +232,32 @@ export const HERO_CLASSES = [
       orbMid: "#1fc456",
     },
   },
+  {
+    id: "lunar",
+    starterSpell: "shadowVoid",
+    name: "月影祭司",
+    title: "银月织梦者",
+    icon: "🌙",
+    portrait: "art/hero-lunar.png",
+    color: "#c4b5fd",
+    tag: "月影 · 暴击 +10%",
+    passiveName: "月蚀汲魂",
+    passiveDesc: "暴击率 +10%、范围 +10%；击杀敌人时 30% 概率回复 3 点生命并额外充能 4% 奥义。",
+    bonuses: { maxHp: 5, dmgMult: 0.06, speedMult: 0.05, areaMult: 0.1, pickupMult: 0.1, critChance: 0.1 },
+    palette: {
+      p: "#3b2e73",
+      P: "#a78bfa",
+      d: "#1e1642",
+      r: "#6d52c7",
+      R: "#ddd6fe",
+      b: "#1d1838",
+      B: "#433878",
+      w: "#e0e7ff",
+      W: "#ffffff",
+      orb: "#c4b5fd",
+      orbMid: "#818cf8",
+    },
+  },
 ];
 
 export function getHeroClass(id) {

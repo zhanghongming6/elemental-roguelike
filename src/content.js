@@ -209,6 +209,7 @@ export const ULTIMATE_DEFS = {
   arcane: { name: "星穹黑洞坍缩", icon: "🌌", color: "#d896ff", desc: "在周围展开 3 座星界黑洞强力聚怪并爆发坍缩" },
   holy: { name: "炽天使圣光降临", icon: "☀️", color: "#ffe885", desc: "回满生命、获得 80 护盾并降下 6 道净化圣柱" },
   venom: { name: "万毒噬魂沼泽", icon: "🌿", color: "#7eff78", desc: "全屏爆发剧毒孢子与缠绕，大幅削血并吸取生命" },
+  lunar: { name: "月蚀星陨领域", icon: "🌙", color: "#c4b5fd", desc: "展开银月领域冻结全屏、降下 6 道月影陨星并回复 45 点生命" },
 };
 
 export const SHRINE_OFFERS = [

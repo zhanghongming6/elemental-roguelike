@@ -1,0 +1,277 @@
+{
+  "atlas": "props/prop-atlas.png",
+  "props": [
+    {
+      "id": "rune_altar",
+      "biome": "dark_stone_temple",
+      "image": "props/rune_altar.png",
+      "sourceRect": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "ruined_pillar",
+      "biome": "dark_stone_temple",
+      "image": "props/ruined_pillar.png",
+      "sourceRect": [
+        160,
+        0,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "sacred_brazier",
+      "biome": "dark_stone_temple",
+      "image": "props/sacred_brazier.png",
+      "sourceRect": [
+        320,
+        0,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "temple_wall",
+      "biome": "dark_stone_temple",
+      "image": "props/temple_wall.png",
+      "sourceRect": [
+        480,
+        0,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 40,
+      "role": "barrier"
+    },
+    {
+      "id": "glacier_cluster",
+      "biome": "winter_tundra",
+      "image": "props/glacier_cluster.png",
+      "sourceRect": [
+        0,
+        160,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "snow_pine",
+      "biome": "winter_tundra",
+      "image": "props/snow_pine.png",
+      "sourceRect": [
+        160,
+        160,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "expedition_fire",
+      "biome": "winter_tundra",
+      "image": "props/expedition_fire.png",
+      "sourceRect": [
+        320,
+        160,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "ice_escarpment",
+      "biome": "winter_tundra",
+      "image": "props/ice_escarpment.png",
+      "sourceRect": [
+        480,
+        160,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 40,
+      "role": "barrier"
+    },
+    {
+      "id": "obsidian_spires",
+      "biome": "lava_wastes",
+      "image": "props/obsidian_spires.png",
+      "sourceRect": [
+        0,
+        320,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "dragon_fossil",
+      "biome": "lava_wastes",
+      "image": "props/dragon_fossil.png",
+      "sourceRect": [
+        160,
+        320,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "magma_spring",
+      "biome": "lava_wastes",
+      "image": "props/magma_spring.png",
+      "sourceRect": [
+        320,
+        320,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "basalt_wall",
+      "biome": "lava_wastes",
+      "image": "props/basalt_wall.png",
+      "sourceRect": [
+        480,
+        320,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 40,
+      "role": "barrier"
+    },
+    {
+      "id": "levitating_obelisk",
+      "biome": "void_rift",
+      "image": "props/levitating_obelisk.png",
+      "sourceRect": [
+        0,
+        480,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "lantern_fungi",
+      "biome": "void_rift",
+      "image": "props/lantern_fungi.png",
+      "sourceRect": [
+        160,
+        480,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "elder_gate",
+      "biome": "void_rift",
+      "image": "props/elder_gate.png",
+      "sourceRect": [
+        320,
+        480,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 60,
+      "role": "landmark"
+    },
+    {
+      "id": "amethyst_wall",
+      "biome": "void_rift",
+      "image": "props/amethyst_wall.png",
+      "sourceRect": [
+        480,
+        480,
+        160,
+        160
+      ],
+      "anchorPx": [
+        80,
+        150
+      ],
+      "typicalDrawHeightWorldPx": 40,
+      "role": "barrier"
+    }
+  ]
+}

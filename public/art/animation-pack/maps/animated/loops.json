@@ -1,0 +1,90 @@
+{
+  "kind": "looping-environment-sprites",
+  "animationMethod": "Four separately illustrated key poses per effect with bidirectional motion-compensated inbetween sprites. Each loop closes back to its first pose.",
+  "animations": [
+    {
+      "id": "arcane_brazier",
+      "biome": "dark_stone_temple",
+      "image": "animated/arcane_brazier.png",
+      "frameSize": [
+        144,
+        144
+      ],
+      "frameCount": 16,
+      "authoredKeyPoses": 4,
+      "generatedInbetweens": 12,
+      "columns": 8,
+      "rows": 2,
+      "order": "row-major",
+      "fps": 14,
+      "loop": true,
+      "anchorPx": [
+        72,
+        138
+      ]
+    },
+    {
+      "id": "ember_campfire",
+      "biome": "winter_tundra",
+      "image": "animated/ember_campfire.png",
+      "frameSize": [
+        144,
+        144
+      ],
+      "frameCount": 16,
+      "authoredKeyPoses": 4,
+      "generatedInbetweens": 12,
+      "columns": 8,
+      "rows": 2,
+      "order": "row-major",
+      "fps": 16,
+      "loop": true,
+      "anchorPx": [
+        72,
+        138
+      ]
+    },
+    {
+      "id": "magma_geyser",
+      "biome": "lava_wastes",
+      "image": "animated/magma_geyser.png",
+      "frameSize": [
+        144,
+        144
+      ],
+      "frameCount": 16,
+      "authoredKeyPoses": 4,
+      "generatedInbetweens": 12,
+      "columns": 8,
+      "rows": 2,
+      "order": "row-major",
+      "fps": 11,
+      "loop": true,
+      "anchorPx": [
+        72,
+        138
+      ]
+    },
+    {
+      "id": "rift_vortex",
+      "biome": "void_rift",
+      "image": "animated/rift_vortex.png",
+      "frameSize": [
+        144,
+        144
+      ],
+      "frameCount": 16,
+      "authoredKeyPoses": 4,
+      "generatedInbetweens": 12,
+      "columns": 8,
+      "rows": 2,
+      "order": "row-major",
+      "fps": 14,
+      "loop": true,
+      "anchorPx": [
+        72,
+        138
+      ]
+    }
+  ]
+}
