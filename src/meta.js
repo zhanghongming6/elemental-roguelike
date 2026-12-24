@@ -234,7 +234,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "lunar",
-    starterSpell: "shadowVoid",
+    starterSpell: "lunarCrescent",
     name: "月影祭司",
     title: "银月织梦者",
     icon: "🌙",
@@ -261,7 +261,7 @@ export const HERO_CLASSES = [
   // ---- Expansion-03A: 6 Brand-New 48-Frame Playable Classes ----
   {
     id: "ironmonk",
-    starterSpell: "holySmite",
+    starterSpell: "chiShockwave",
     name: "铁拳武僧",
     title: "金刚破魔僧",
     icon: "🥊",
@@ -275,7 +275,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "alchemist",
-    starterSpell: "fireTornado",
+    starterSpell: "alchemyFlask",
     name: "瓶焰炼金师",
     title: "爆燃调药师",
     icon: "🧪",
@@ -289,7 +289,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "twinblade",
-    starterSpell: "chainLightning",
+    starterSpell: "shadowSlash",
     name: "夜行双刀",
     title: "影刃刺客",
     icon: "🗡️",
@@ -303,7 +303,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "ranger",
-    starterSpell: "poisonThorns",
+    starterSpell: "emeraldVolley",
     name: "森语游侠",
     title: "翡翠神射手",
     icon: "🏹",
@@ -317,7 +317,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "gunsmith",
-    starterSpell: "fireball",
+    starterSpell: "clockworkBarrage",
     name: "齿轮枪匠",
     title: "发条火炮师",
     icon: "⚙️",
@@ -331,7 +331,7 @@ export const HERO_CLASSES = [
   },
   {
     id: "astral",
-    starterSpell: "arcaneMissiles",
+    starterSpell: "astralBeam",
     name: "星契召唤师",
     title: "星灵契约者",
     icon: "🌠",

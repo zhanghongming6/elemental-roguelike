@@ -739,21 +739,23 @@ function tryCastUltimate() {
       const ang = (i / 6) * Math.PI * 2;
       const tx = p.x + Math.cos(ang) * 76;
       const ty = p.y + Math.sin(ang) * 76;
-      spawnFx(FX_MODS.fireExplosion, { x: tx, y: ty }, false);
+      spawnFx(FX_MODS.meteor, { x: tx, y: ty }, false);
       aoeSplash(tx, ty, 72 * p.areaMult, Math.round(92 * p.dmgMult), "#ff8a4c");
     }
     for (const e of targets) e.burn = Math.max(e.burn, 5.5);
   } else if (p.classId === "frost") {
-    spawnFx(FX_MODS.iceNova, { x: p.x, y: p.y }, false);
+    spawnFx(FX_MODS.frostNova, { x: p.x, y: p.y }, false);
+    spawnFx(FX_MODS.blizzardVortex, { x: p.x, y: p.y }, false);
     for (const e of targets) {
       e.freeze = Math.max(e.freeze, 4.5);
       dealDamage(e, Math.round(78 * p.dmgMult), "ice");
     }
   } else if (p.classId === "storm") {
     state.frenzyTimer = Math.max(state.frenzyTimer, 5.5);
+    spawnFx(FX_MODS.thunderclap, { x: p.x, y: p.y }, false);
     const strikes = targets.slice(0, 12);
     for (const e of strikes) {
-      spawnFx(FX_MODS.lightningBolt, { x: e.x, y: e.y }, false);
+      spawnFx(FX_MODS.lightningStrike, { x: e.x, y: e.y }, false);
       dealDamage(e, Math.round(105 * p.dmgMult), "lightning");
     }
   } else if (p.classId === "arcane") {
@@ -767,6 +769,7 @@ function tryCastUltimate() {
   } else if (p.classId === "holy") {
     healPlayer(p.maxHp);
     p.shield = Math.min(p.maxHp, p.shield + 80);
+    spawnFx(FX_MODS.sunburst, { x: p.x, y: p.y }, false);
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2;
       const tx = p.x + Math.cos(ang) * 74;
@@ -776,68 +779,79 @@ function tryCastUltimate() {
     }
   } else if (p.classId === "lunar") {
     healPlayer(45);
-    spawnSpriteFx("arcane_strike", p.x, p.y, 1.4);
+    spawnFx(FX_MODS.eclipse, { x: p.x, y: p.y }, false);
     for (const e of targets) {
-      e.freeze = Math.max(e.freeze, 3.6);
-      dealDamage(e, Math.round(78 * p.dmgMult), "shadow");
+      e.freeze = Math.max(e.freeze, 3.8);
+      dealDamage(e, Math.round(82 * p.dmgMult), "shadow");
     }
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2;
       const tx = p.x + Math.cos(ang) * 76;
       const ty = p.y + Math.sin(ang) * 76;
-      spawnFx(FX_MODS.blackHole, { x: tx, y: ty }, false);
-      aoeSplash(tx, ty, 64 * p.areaMult, Math.round(92 * p.dmgMult), "#c4b5fd");
+      spawnFx(FX_MODS.hexSigil, { x: tx, y: ty }, false);
+      aoeSplash(tx, ty, 66 * p.areaMult, Math.round(92 * p.dmgMult), "#c4b5fd");
     }
   } else if (p.classId === "ironmonk") {
-    p.shield = Math.min(p.maxHp, p.shield + 90);
-    spawnSpriteFx("fire_burst", p.x, p.y, 1.5);
+    p.shield = Math.min(p.maxHp, p.shield + 95);
+    spawnFx(FX_MODS.groundPound, { x: p.x, y: p.y }, false);
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2;
-      const tx = p.x + Math.cos(ang) * 68;
-      const ty = p.y + Math.sin(ang) * 68;
-      spawnSpriteFx("fire_burst", tx, ty, 1.0);
-      aoeSplash(tx, ty, 70 * p.areaMult, Math.round(105 * p.dmgMult), "#fbbf24");
+      const tx = p.x + Math.cos(ang) * 70;
+      const ty = p.y + Math.sin(ang) * 70;
+      spawnFx(FX_MODS.earthStomp, { x: tx, y: ty }, false);
+      aoeSplash(tx, ty, 74 * p.areaMult, Math.round(108 * p.dmgMult), "#fbbf24");
+    }
+    for (const e of targets) {
+      const ka = Math.atan2(e.y - p.y, e.x - p.x);
+      e.x += Math.cos(ka) * 42;
+      e.y += Math.sin(ka) * 42;
     }
   } else if (p.classId === "alchemist") {
     for (let i = 0; i < 6; i++) {
       const ang = (i / 6) * Math.PI * 2;
       const tx = p.x + Math.cos(ang) * 78;
       const ty = p.y + Math.sin(ang) * 78;
-      spawnSpriteFx("fire_burst", tx, ty, 1.2);
-      spawnFx(FX_MODS.sporeBurst, { x: tx, y: ty }, false);
-      aoeSplash(tx, ty, 68 * p.areaMult, Math.round(96 * p.dmgMult), "#fb923c");
+      spawnFx(FX_MODS.grenade, { x: tx, y: ty }, false);
+      const pfx = spawnFx(FX_MODS.toxicPuddle, { x: tx, y: ty }, false);
+      state.hazards.push({ kind: "tornado", x: tx, y: ty, vx: 0, vy: 0, radius: 52 * p.areaMult, dmg: Math.round(28 * p.dmgMult), element: "nature", life: 3.4, tick: 0.1, tickInterval: 0.38, fx: pfx });
+      aoeSplash(tx, ty, 68 * p.areaMult, Math.round(94 * p.dmgMult), "#fb923c");
     }
-    for (const e of targets) { e.burn = Math.max(e.burn, 4.5); e.poison = Math.max(e.poison, 4.5); }
+    for (const e of targets) { e.burn = Math.max(e.burn, 5.0); e.poison = Math.max(e.poison, 5.0); }
   } else if (p.classId === "twinblade") {
+    state.frenzyTimer = Math.max(state.frenzyTimer, 4.0);
     for (let i = 0; i < Math.min(14, targets.length); i++) {
       const e = targets[i];
-      spawnSpriteFx("arcane_strike", e.x, e.y, 0.9);
-      dealDamage(e, Math.round(115 * p.dmgMult), "electric");
+      spawnFx(i % 2 === 0 ? FX_MODS.swordCombo : FX_MODS.dashStrike, { x: e.x, y: e.y, flip: e.x < p.x }, false);
+      spawnFx(FX_MODS.critHit, { x: e.x, y: e.y }, true);
+      dealDamage(e, Math.round(122 * p.dmgMult), "shadow");
     }
   } else if (p.classId === "ranger") {
     healPlayer(35);
-    for (const e of targets) {
-      e.poison = Math.max(e.poison, 5.0);
-      e.freeze = Math.max(e.freeze, 2.0);
-      dealDamage(e, Math.round(86 * p.dmgMult), "nature");
+    spawnFx(FX_MODS.leafStorm, { x: p.x, y: p.y }, false);
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
+      const fx = spawnFx(FX_MODS.arrow, { x: p.x, y: p.y - 8, angle: ang }, false);
+      state.projectiles.push({ x: p.x, y: p.y - 8, vx: Math.cos(ang) * 235, vy: Math.sin(ang) * 235, radius: 8, aoe: 22, dmg: Math.round(78 * p.dmgMult), element: "nature", pierce: 5, life: 1.5, fx, hitSet: new Set() });
     }
-    spawnSpriteFx("arcane_strike", p.x, p.y, 1.3);
+    for (const e of targets) { e.poison = Math.max(e.poison, 5.0); e.freeze = Math.max(e.freeze, 2.2); }
   } else if (p.classId === "gunsmith") {
+    spawnFx(FX_MODS.rocketLauncher, { x: p.x, y: p.y, angle: p.aimAngle }, false);
     for (let i = 0; i < 8; i++) {
       const ang = (i / 8) * Math.PI * 2;
       const tx = p.x + Math.cos(ang) * 84;
       const ty = p.y + Math.sin(ang) * 84;
-      spawnSpriteFx("fire_burst", tx, ty, 1.15);
-      aoeSplash(tx, ty, 64 * p.areaMult, Math.round(102 * p.dmgMult), "#38bdf8");
+      spawnFx(FX_MODS.barrelExplosion, { x: tx, y: ty }, false);
+      aoeSplash(tx, ty, 68 * p.areaMult, Math.round(106 * p.dmgMult), "#38bdf8");
     }
   } else if (p.classId === "astral") {
-    for (let i = 0; i < 4; i++) {
-      const ang = (i / 4) * Math.PI * 2;
-      const bx = p.x + Math.cos(ang) * 72;
-      const by = p.y + Math.sin(ang) * 72;
-      spawnSpriteFx("arcane_strike", bx, by, 1.15);
-      const fx = spawnFx(FX_MODS.blackHole, { x: bx, y: by }, false);
-      state.hazards.push({ kind: "blackHole", x: bx, y: by, vx: 0, vy: 0, radius: 68 * p.areaMult, dmg: Math.round(58 * p.dmgMult), element: "shadow", lv: 4, life: 3.6, tick: 0.1, tickInterval: 0.28, fx });
+    spawnFx(FX_MODS.runeCircle, { x: p.x, y: p.y }, false);
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      const bx = p.x + Math.cos(ang) * 82;
+      const by = p.y + Math.sin(ang) * 82;
+      spawnFx(FX_MODS.arcaneBeam, { x: bx, y: by, angle: ang }, false);
+      spawnFx(FX_MODS.starFall, { x: bx, y: by }, false);
+      aoeSplash(bx, by, 72 * p.areaMult, Math.round(102 * p.dmgMult), "#818cf8");
     }
   } else {
     spawnFx(FX_MODS.sporeBurst, { x: p.x, y: p.y }, false);
@@ -1314,115 +1328,218 @@ function spawnBreakableCrystal() {
   });
 }
 
+// ---- 9 Distinct Epic Boss Movesets (Each Boss has 3 Signature Attacks + <40% HP Rage Phase!) ----
+function fireBossRing(boss, n, speed, colorHex, dmg = 14, offset = 0, radius = 4) {
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + offset;
+    state.enemyBullets.push({ x: boss.x, y: boss.y - 12, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, radius, dmg, life: 3.3, color: hex(colorHex) });
+  }
+}
+
+function fireBossFan(boss, baseAngle, halfCount, spread, speed, colorHex, dmg = 15, radius = 4) {
+  for (let i = -halfCount; i <= halfCount; i++) {
+    const a = baseAngle + i * spread;
+    state.enemyBullets.push({ x: boss.x, y: boss.y - 12, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, radius, dmg, life: 3.1, color: hex(colorHex) });
+  }
+}
+
+function addBossTelegraph(tx, ty, radius, timer, fxMod, sfxFn, dmg, shake = 4) {
+  state.telegraphs.push({
+    x: tx,
+    y: ty,
+    radius,
+    timer,
+    duration: timer,
+    onTrigger: () => {
+      if (fxMod) spawnFx(fxMod, { x: tx, y: ty }, false);
+      if (sfxFn) sfxFn();
+      if (shake > 0) state.shake = Math.max(state.shake, shake);
+      damagePlayerIfNear(tx, ty, radius + 3, dmg);
+    },
+  });
+}
+
 function runBossAttack(boss) {
   const p = state.player;
-  const id = boss.type;
+  const key = boss.spriteKey || boss.type;
+  const rage = boss.hp / boss.maxHp < 0.4;
   boss.attackPattern = (boss.attackPattern + 1) % 3;
-  boss.attackAnim = 0.35;
-  boss.lungeAngle = Math.atan2(p.y - boss.y, p.x - boss.x);
+  boss.attackAnim = 0.38;
+  const toPlayer = Math.atan2(p.y - boss.y, p.x - boss.x);
+  boss.lungeAngle = toPlayer;
+  if (rage) boss.attackTimer = Math.max(1.1, boss.attackTimer * 0.8);
 
-  if (id === "infernoSkull") {
+  if (key === "nb_lich_king") {
+    // 💀 远古巫妖王: 亡灵颅骨 / 幽冥灵魂锁链 / 冰霜死灵新星
     if (boss.attackPattern === 0) {
-      for (let i = 0; i < 3; i++) {
-        const tx = p.x + (i === 0 ? 0 : (Math.random() - 0.5) * 90);
-        const ty = p.y + (i === 0 ? 0 : (Math.random() - 0.5) * 70);
-        state.telegraphs.push({
-          x: tx,
-          y: ty,
-          radius: 30,
-          timer: 0.95,
-          duration: 0.95,
-          onTrigger: () => {
-            spawnFx(FX_MODS.meteor, { x: tx, y: ty }, false);
-            sfx.fireball();
-            state.shake = Math.max(state.shake, 5);
-            damagePlayerIfNear(tx, ty, 32, 24);
-          },
-        });
+      spawnFx(FX_MODS.necroSkulls, { x: boss.x, y: boss.y - 10 }, false);
+      fireBossFan(boss, toPlayer, rage ? 3 : 2, 0.22, 108, "#b78cff", 15, 5);
+      sfx.shadow();
+    } else if (boss.attackPattern === 1) {
+      const cnt = rage ? 4 : 3;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (i === 0 ? 0 : (Math.random() - 0.5) * 92);
+        const ty = p.y + (i === 0 ? 0 : (Math.random() - 0.5) * 72);
+        addBossTelegraph(tx, ty, 30, 0.9, i % 2 === 0 ? FX_MODS.graspingHands : FX_MODS.soulDrain, sfx.shadow, 23, 4);
       }
     } else {
-      const n = 10;
-      for (let i = 0; i < n; i++) {
-        const a = (Math.PI * 2 * i) / n + boss.attackPattern * 0.3;
-        state.enemyBullets.push({
-          x: boss.x,
-          y: boss.y - 12,
-          vx: Math.cos(a) * 95,
-          vy: Math.sin(a) * 95,
-          radius: 4,
-          dmg: 14,
-          life: 3.2,
-          color: hex("#ff7b3a"),
-        });
+      fireBossRing(boss, rage ? 14 : 10, 96, "#8ef4ff", 14, state.time);
+      spawnEnemy("veil_wraith");
+      if (rage) spawnEnemy("nb_cursed_skull");
+      sfx.frost();
+    }
+  } else if (key === "cathedral_titan") {
+    // 🩸 血冠圣殿泰坦: 裂地重踏 / 血冠冲锋 / 十字圣殿光柱
+    if (boss.attackPattern === 0) {
+      addBossTelegraph(boss.x, boss.y, rage ? 74 : 62, 0.85, FX_MODS.earthStomp, sfx.hit, 26, 7);
+      fireBossRing(boss, rage ? 12 : 8, 88, "#ff6b81", 15, boss.attackPattern * 0.4, 5);
+    } else if (boss.attackPattern === 1) {
+      boss.x += Math.cos(toPlayer) * 46;
+      boss.y += Math.sin(toPlayer) * 46;
+      spawnFx(FX_MODS.groundSlam, { x: boss.x, y: boss.y }, false);
+      fireBossFan(boss, toPlayer, 2, 0.28, 122, "#fbbf24", 16, 5);
+      sfx.hit();
+    } else {
+      const dist = 56;
+      for (let i = 0; i < 4; i++) {
+        const a = (Math.PI / 2) * i + (rage ? Math.PI / 4 : 0);
+        addBossTelegraph(p.x + Math.cos(a) * dist, p.y + Math.sin(a) * dist, 28, 0.95, FX_MODS.holyPillar, sfx.holy, 24, 5);
       }
+      addBossTelegraph(p.x, p.y, 26, 1.05, FX_MODS.holyPillar, sfx.holy, 24, 5);
+    }
+  } else if (key === "glacier_wyrm") {
+    // ❄️ 极寒冰脊龙皇: 极寒吐息 / 冰锥天降 / 永冬暴雪双环
+    if (boss.attackPattern === 0) {
+      spawnFx(FX_MODS.frostBreath, { x: boss.x, y: boss.y - 10, angle: toPlayer }, false);
+      fireBossFan(boss, toPlayer, rage ? 4 : 3, 0.14, 118, "#7ce6ff", 15, 4);
+      sfx.frost();
+    } else if (boss.attackPattern === 1) {
+      const cnt = rage ? 6 : 4;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (Math.random() - 0.5) * 118;
+        const ty = p.y + (Math.random() - 0.5) * 86;
+        addBossTelegraph(tx, ty, 28, 0.85, i % 2 === 0 ? FX_MODS.icicleFall : FX_MODS.iceSpikes, sfx.frost, 23, 4);
+      }
+    } else {
+      spawnFx(FX_MODS.blizzardVortex, { x: boss.x, y: boss.y }, false);
+      fireBossRing(boss, 10, 92, "#6ce5ff", 14, state.time);
+      fireBossRing(boss, 10, 122, "#c8f6ff", 14, -state.time + 0.3);
+      sfx.frost();
+    }
+  } else if (key === "nb_gold_dragon") {
+    // 🐉 黄金炎龙皇: 真龙烈焰吐息 / 黄金流星雨 / 炽焰龙息火环
+    if (boss.attackPattern === 0) {
+      spawnFx(FX_MODS.fireBreath, { x: boss.x, y: boss.y - 12, angle: toPlayer }, false);
+      fireBossFan(boss, toPlayer, rage ? 4 : 3, 0.16, 124, "#ffb347", 16, 5);
+      sfx.fireball();
+    } else if (boss.attackPattern === 1) {
+      const cnt = rage ? 5 : 3;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (i === 0 ? 0 : (Math.random() - 0.5) * 105);
+        const ty = p.y + (i === 0 ? 0 : (Math.random() - 0.5) * 80);
+        addBossTelegraph(tx, ty, 32, 0.95, FX_MODS.meteor, sfx.fireball, 26, 6);
+      }
+    } else {
+      spawnFx(FX_MODS.fireRing, { x: boss.x, y: boss.y }, false);
+      fireBossRing(boss, rage ? 16 : 12, 102, "#ff7b3a", 15, boss.attackPattern * 0.25);
       sfx.fireball();
     }
-  } else if (id === "abyssEye") {
+  } else if (key === "nb_abyss_horror") {
+    // 🌌 深渊触手王: 深渊触手绞杀 / 虚空坍缩 / 虚空双螺旋+召唤
     if (boss.attackPattern === 0) {
-      for (let i = 0; i < 3; i++) spawnEnemy("bat");
-      state.telegraphs.push({
-        x: p.x,
-        y: p.y,
-        radius: 38,
-        timer: 1.0,
-        duration: 1.0,
-        onTrigger: () => {
-          spawnFx(FX_MODS.darkExplosion, { x: p.x, y: p.y }, false);
-          sfx.shadow();
-          damagePlayerIfNear(p.x, p.y, 40, 26);
-        },
-      });
-    } else {
-      const base = Math.atan2(p.y - boss.y, p.x - boss.x);
-      for (let i = -2; i <= 2; i++) {
-        const a = base + i * 0.22;
-        state.enemyBullets.push({
-          x: boss.x,
-          y: boss.y - 12,
-          vx: Math.cos(a) * 115,
-          vy: Math.sin(a) * 115,
-          radius: 4,
-          dmg: 15,
-          life: 3.0,
-          color: hex("#d16bff"),
-        });
+      const cnt = rage ? 5 : 3;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (i === 0 ? 0 : (Math.random() - 0.5) * 96);
+        const ty = p.y + (i === 0 ? 0 : (Math.random() - 0.5) * 74);
+        addBossTelegraph(tx, ty, 34, 0.9, FX_MODS.shadowTendrils, sfx.shadow, 25, 5);
       }
+    } else if (boss.attackPattern === 1) {
+      spawnFx(FX_MODS.blackHole, { x: p.x, y: p.y }, false);
+      addBossTelegraph(p.x, p.y, 44, 1.05, FX_MODS.darkExplosion, sfx.shadow, 28, 6);
+    } else {
+      fireBossRing(boss, 8, 96, "#c084fc", 15, state.time * 1.4);
+      fireBossRing(boss, 8, 124, "#a855f7", 15, state.time * 1.4 + 0.39);
+      spawnEnemy("void_mantis");
+      if (rage) spawnEnemy("void_medusa");
+      sfx.shadow();
+    }
+  } else if (key === "nb_thunder_golem") {
+    // ⚡ 雷霆魔像巨兽: 特斯拉电磁阵 / 等离子雷球 / 雷霆震地脉冲
+    if (boss.attackPattern === 0) {
+      spawnFx(FX_MODS.teslaCoil, { x: boss.x, y: boss.y - 10 }, false);
+      const cnt = rage ? 6 : 4;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (Math.random() - 0.5) * 115;
+        const ty = p.y + (Math.random() - 0.5) * 85;
+        addBossTelegraph(tx, ty, 26, 0.8, FX_MODS.lightningStrike, sfx.lightning, 24, 5);
+      }
+    } else if (boss.attackPattern === 1) {
+      spawnFx(FX_MODS.plasmaBall, { x: boss.x, y: boss.y - 10 }, false);
+      fireBossRing(boss, rage ? 12 : 8, 126, "#ffe45e", 16, toPlayer, 5);
+      sfx.lightning();
+    } else {
+      addBossTelegraph(boss.x, boss.y, 70, 0.85, FX_MODS.thunderclap, sfx.lightning, 27, 7);
+      fireBossFan(boss, toPlayer, 2, 0.2, 134, "#fff07c", 15, 4);
+    }
+  } else if (key === "bossSkull") {
+    // 🔥 烈焰颅王: 地狱火柱阵列 / 炎狱旋转双环 / 狂暴喷火俯冲
+    if (boss.attackPattern === 0) {
+      const cnt = rage ? 5 : 4;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + Math.cos(toPlayer) * (i * 22 - 22) + (Math.random() - 0.5) * 32;
+        const ty = p.y + Math.sin(toPlayer) * (i * 22 - 22) + (Math.random() - 0.5) * 32;
+        addBossTelegraph(tx, ty, 28, 0.85 + i * 0.08, FX_MODS.flamePillar, sfx.fireball, 25, 5);
+      }
+    } else if (boss.attackPattern === 1) {
+      fireBossRing(boss, 10, 95, "#ff5a36", 15, state.time);
+      fireBossRing(boss, 10, 128, "#ffaa44", 15, state.time + 0.31);
+      sfx.fireball();
+    } else {
+      spawnFx(FX_MODS.fireBreath, { x: boss.x, y: boss.y - 10, angle: toPlayer }, false);
+      fireBossFan(boss, toPlayer, 3, 0.13, 138, "#ff7b3a", 16, 4);
+      sfx.fireball();
+    }
+  } else if (key === "bossEye") {
+    // 👁️ 深渊魔眼: 虚空凝视激光 / 咒印领域 / 魔眼分裂齐射
+    if (boss.attackPattern === 0) {
+      spawnFx(FX_MODS.arcaneBeam, { x: boss.x, y: boss.y - 12, angle: toPlayer }, false);
+      fireBossFan(boss, toPlayer, rage ? 2 : 1, 0.16, 152, "#e879f9", 17, 4);
+      sfx.arcane();
+    } else if (boss.attackPattern === 1) {
+      const cnt = rage ? 4 : 3;
+      for (let i = 0; i < cnt; i++) {
+        const tx = p.x + (i === 0 ? 0 : (Math.random() - 0.5) * 86);
+        const ty = p.y + (i === 0 ? 0 : (Math.random() - 0.5) * 68);
+        addBossTelegraph(tx, ty, 32, 0.9, FX_MODS.hexSigil, sfx.shadow, 25, 4);
+      }
+    } else {
+      fireBossFan(boss, toPlayer, 2, 0.24, 118, "#d16bff", 15, 4);
+      spawnEnemy("basalt_bat");
+      if (rage) spawnEnemy("void_medusa");
       sfx.arcane();
     }
   } else {
+    // ☀️ 蚀日六翼魔神 (eclipse_seraph): 蚀日圣暗星阵 / 六翼圣羽螺旋 / 终焉圣裁天罚
     if (boss.attackPattern === 0) {
-      for (let i = 0; i < 4; i++) {
-        const tx = p.x + (Math.random() - 0.5) * 110;
-        const ty = p.y + (Math.random() - 0.5) * 80;
-        state.telegraphs.push({
-          x: tx,
-          y: ty,
-          radius: 26,
-          timer: 0.85,
-          duration: 0.85,
-          onTrigger: () => {
-            spawnFx(FX_MODS.lightningStrike, { x: tx, y: ty }, false);
-            sfx.lightning();
-            damagePlayerIfNear(tx, ty, 28, 24);
-          },
-        });
+      const cnt = rage ? 6 : 4;
+      for (let i = 0; i < cnt; i++) {
+        const a = (Math.PI * 2 * i) / cnt + state.time * 0.4;
+        const tx = p.x + Math.cos(a) * 58;
+        const ty = p.y + Math.sin(a) * 58;
+        addBossTelegraph(tx, ty, 30, 0.92, i % 2 === 0 ? FX_MODS.sunburst : FX_MODS.eclipse, sfx.holy, 26, 6);
       }
+    } else if (boss.attackPattern === 1) {
+      spawnFx(FX_MODS.featherBurst, { x: boss.x, y: boss.y - 14 }, false);
+      fireBossRing(boss, rage ? 14 : 10, 108, "#ffe885", 16, state.time);
+      fireBossRing(boss, rage ? 14 : 10, 134, "#c084fc", 16, -state.time + 0.25);
+      sfx.holy();
     } else {
-      const n = 12;
-      for (let i = 0; i < n; i++) {
-        const a = (Math.PI * 2 * i) / n + state.time;
-        state.enemyBullets.push({
-          x: boss.x,
-          y: boss.y - 10,
-          vx: Math.cos(a) * 100,
-          vy: Math.sin(a) * 100,
-          radius: 4,
-          dmg: 14,
-          life: 3.2,
-          color: hex("#6ce5ff"),
-        });
+      addBossTelegraph(p.x, p.y, 46, 0.95, FX_MODS.holyPillar, sfx.holy, 28, 7);
+      for (let i = 0; i < 3; i++) {
+        const tx = p.x + (Math.random() - 0.5) * 110;
+        const ty = p.y + (Math.random() - 0.5) * 84;
+        addBossTelegraph(tx, ty, 28, 0.9, FX_MODS.starFall, sfx.arcane, 24, 5);
       }
-      sfx.frost();
     }
   }
 }
@@ -2109,6 +2226,217 @@ function castSpell(slot) {
     return true;
   }
 
+  // ---- v7.1: 7 Brand-New Signature Hero Skill Implementations ----
+  if (slot.id === "lunarCrescent") {
+    const count = lv >= 5 ? 5 : lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
+    const targets = findNearestEnemies(p.x, p.y, count, 280);
+    if (!manualAim && targets.length === 0) return false;
+    p.castAnim = 0.2;
+    sfx.shadow();
+    const baseAng = manualAim ? p.aimAngle : getDirectionalAngle(targets[0]);
+    for (let i = 0; i < count; i++) {
+      const ang = baseAng + (i - (count - 1) / 2) * 0.2;
+      const fx = spawnFx(FX_MODS.energyDisc, { x: p.x, y: p.y - 8, angle: ang }, false);
+      state.projectiles.push({
+        x: p.x,
+        y: p.y - 8,
+        vx: Math.cos(ang) * 205,
+        vy: Math.sin(ang) * 205,
+        radius: 10,
+        aoe: lv >= 3 ? 28 * p.areaMult : 0,
+        dmg: def.baseDmg + lv * 8,
+        element: "shadow",
+        pierce: 3 + lv,
+        life: 1.5,
+        fx,
+        hitSet: new Set(),
+      });
+    }
+    if (lv >= 3 && targets[0]) spawnFx(FX_MODS.eclipse, { x: targets[0].x, y: targets[0].y }, true);
+    return true;
+  }
+
+  if (slot.id === "chiShockwave") {
+    const r = (62 + lv * 10) * p.areaMult;
+    p.castAnim = 0.24;
+    sfx.hit();
+    spawnFx(lv >= 4 ? FX_MODS.groundPound : FX_MODS.earthStomp, { x: p.x, y: p.y }, false);
+    const dmg = def.baseDmg + lv * 9;
+    for (const e of state.enemies) {
+      if (e.dead) continue;
+      const d = Math.hypot(e.x - p.x, e.y - p.y);
+      if (d <= r) {
+        dealDamage(e, dmg, "holy");
+        const ka = Math.atan2(e.y - p.y, e.x - p.x);
+        const push = (16 + lv * 4) * (e.boss ? 0.25 : 1);
+        e.x += Math.cos(ka) * push;
+        e.y += Math.sin(ka) * push;
+      }
+    }
+    // Forward seismic punch wave
+    const ang = manualAim ? p.aimAngle : getDirectionalAngle(findNearestEnemies(p.x, p.y, 1, 220)[0]);
+    const fxX = p.x + Math.cos(ang) * 52;
+    const fxY = p.y + Math.sin(ang) * 52;
+    spawnFx(FX_MODS.groundSlam, { x: fxX, y: fxY }, true);
+    for (const e of state.enemies) {
+      if (!e.dead && Math.hypot(e.x - fxX, e.y - fxY) <= 40 * p.areaMult) dealDamage(e, Math.round(dmg * 0.85), "holy");
+    }
+    if (lv >= 3) p.shield = Math.min(p.maxHp, p.shield + 4 + lv);
+    return true;
+  }
+
+  if (slot.id === "alchemyFlask") {
+    const count = lv >= 5 ? 4 : lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
+    const targets = findNearestEnemies(p.x, p.y, count, 260);
+    if (!manualAim && targets.length === 0) return false;
+    p.castAnim = 0.22;
+    sfx.fireball();
+    const r = (44 + lv * 7) * p.areaMult;
+    const dmg = def.baseDmg + lv * 8;
+    for (let i = 0; i < count; i++) {
+      const t = targets[i % Math.max(1, targets.length)];
+      const tx = t ? t.x + (i > 0 ? (Math.random() - 0.5) * 34 : 0) : p.aimWorldX + (i - (count - 1) / 2) * 30;
+      const ty = t ? t.y + (i > 0 ? (Math.random() - 0.5) * 28 : 0) : p.aimWorldY;
+      spawnFx(FX_MODS.grenade, { x: tx, y: ty }, false);
+      const pfx = spawnFx(FX_MODS.toxicPuddle, { x: tx, y: ty }, false);
+      state.hazards.push({
+        kind: "tornado",
+        x: tx,
+        y: ty,
+        vx: 0,
+        vy: 0,
+        radius: r * 0.85,
+        dmg: Math.round(dmg * 0.45),
+        element: "nature",
+        life: 2.2 + lv * 0.25,
+        tick: 0.1,
+        tickInterval: 0.4,
+        fx: pfx,
+      });
+      for (const e of state.enemies) {
+        if (!e.dead && Math.hypot(e.x - tx, e.y - ty) <= r) {
+          dealDamage(e, dmg, "fire");
+          if (lv >= 3) e.poison = Math.max(e.poison, 3.5);
+        }
+      }
+    }
+    return true;
+  }
+
+  if (slot.id === "shadowSlash") {
+    const count = lv >= 5 ? 4 : lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
+    const targets = findNearestEnemies(p.x, p.y, count, 210);
+    if (targets.length === 0) return false;
+    p.castAnim = 0.18;
+    sfx.hit();
+    const dmg = def.baseDmg + lv * 9;
+    const r = (36 + lv * 4) * p.areaMult;
+    for (let i = 0; i < targets.length; i++) {
+      const t = targets[i];
+      spawnFx(lv >= 3 && i % 2 === 1 ? FX_MODS.dashStrike : FX_MODS.swordCombo, { x: t.x, y: t.y, flip: t.x < p.x }, false);
+      const isCrit = Math.random() < (p.critChance || 0.08) + 0.25;
+      const finalDmg = isCrit ? Math.round(dmg * (1.65 + (p.critBonus || 0))) : dmg;
+      if (isCrit) spawnFx(FX_MODS.critHit, { x: t.x, y: t.y }, true);
+      for (const e of state.enemies) {
+        if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r) {
+          const execBonus = e.hp / e.maxHp < 0.35 ? 1.35 : 1;
+          dealDamage(e, Math.round(finalDmg * execBonus), "shadow");
+        }
+      }
+    }
+    return true;
+  }
+
+  if (slot.id === "emeraldVolley") {
+    const count = lv >= 5 ? 7 : lv >= 4 ? 5 : lv >= 2 ? 3 : 2;
+    const targets = findNearestEnemies(p.x, p.y, 1, 300);
+    if (!manualAim && targets.length === 0) return false;
+    p.castAnim = 0.18;
+    sfx.hit();
+    const baseAng = manualAim ? p.aimAngle : getDirectionalAngle(targets[0]);
+    spawnFx(FX_MODS.arrowShot, { x: p.x, y: p.y - 8, angle: baseAng }, true);
+    for (let i = 0; i < count; i++) {
+      const ang = baseAng + (i - (count - 1) / 2) * 0.13;
+      const fx = spawnFx(FX_MODS.arrow, { x: p.x, y: p.y - 8, angle: ang }, false);
+      state.projectiles.push({
+        x: p.x,
+        y: p.y - 8,
+        vx: Math.cos(ang) * 245,
+        vy: Math.sin(ang) * 245,
+        radius: 7,
+        aoe: lv >= 3 ? 22 * p.areaMult : 0,
+        dmg: def.baseDmg + lv * 6,
+        element: "nature",
+        pierce: 1 + lv,
+        life: 1.35,
+        fx,
+        hitSet: new Set(),
+      });
+    }
+    if (lv >= 3 && targets[0]) spawnFx(FX_MODS.leafStorm, { x: targets[0].x, y: targets[0].y }, true);
+    return true;
+  }
+
+  if (slot.id === "clockworkBarrage") {
+    const count = lv >= 5 ? 4 : lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
+    const targets = findNearestEnemies(p.x, p.y, count, 300);
+    if (!manualAim && targets.length === 0) return false;
+    p.castAnim = 0.2;
+    sfx.fireball();
+    const baseAng = manualAim ? p.aimAngle : getDirectionalAngle(targets[0]);
+    spawnFx(FX_MODS.pistolShots, { x: p.x, y: p.y - 8, angle: baseAng }, true);
+    for (let i = 0; i < count; i++) {
+      const t = targets[i % Math.max(1, targets.length)];
+      const ang = manualAim ? baseAng + (i - (count - 1) / 2) * 0.14 : getDirectionalAngle(t);
+      const fx = spawnFx(FX_MODS.rocket, { x: p.x, y: p.y - 8, angle: ang }, false);
+      state.projectiles.push({
+        x: p.x,
+        y: p.y - 8,
+        vx: Math.cos(ang) * 195,
+        vy: Math.sin(ang) * 195,
+        radius: 9,
+        aoe: (36 + lv * 6) * p.areaMult,
+        dmg: def.baseDmg + lv * 9,
+        element: lv >= 3 && i % 2 === 1 ? "lightning" : "fire",
+        pierce: 0,
+        life: 1.65,
+        fx,
+        hitSet: new Set(),
+      });
+    }
+    return true;
+  }
+
+  if (slot.id === "astralBeam") {
+    const beams = lv >= 5 ? 3 : lv >= 3 ? 2 : 1;
+    const targets = findNearestEnemies(p.x, p.y, beams, 290);
+    if (!manualAim && targets.length === 0) return false;
+    p.castAnim = 0.22;
+    sfx.arcane();
+    spawnFx(FX_MODS.runeCircle, { x: p.x, y: p.y }, true);
+    const dmg = def.baseDmg + lv * 10;
+    const halfW = (18 + lv * 3) * p.areaMult;
+    const beamLen = 220;
+    for (let i = 0; i < beams; i++) {
+      const baseAng = manualAim ? p.aimAngle : getDirectionalAngle(targets[i % Math.max(1, targets.length)]);
+      const ang = manualAim ? baseAng + (i - (beams - 1) / 2) * 0.26 : baseAng;
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      spawnFx(FX_MODS.arcaneBeam, { x: p.x + dx * 24, y: p.y - 6 + dy * 24, angle: ang }, false);
+      spawnFx(FX_MODS.laserBolt, { x: p.x + dx * 90, y: p.y - 6 + dy * 90, angle: ang }, true);
+      if (lv >= 4) spawnFx(FX_MODS.manaBurst, { x: p.x + dx * 135, y: p.y + dy * 135 }, true);
+      for (const e of state.enemies) {
+        if (e.dead) continue;
+        const rx = e.x - p.x, ry = e.y - p.y;
+        const proj = rx * dx + ry * dy;
+        if (proj >= -10 && proj <= beamLen) {
+          const perp = Math.abs(rx * -dy + ry * dx);
+          if (perp <= halfW + (e.radius || 10)) dealDamage(e, dmg, "arcane");
+        }
+      }
+    }
+    return true;
+  }
+
   return false;
 }
 
@@ -2198,6 +2526,49 @@ function castEvolution(evo) {
       if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r) {
         e.poison = Math.max(e.poison, 4.5);
         dealDamage(e, evo.baseDmg, "fire");
+      }
+    }
+    return true;
+  }
+  if (evo.id === "evoMoonblade") {
+    spawnFx(FX_MODS.eclipse, { x: p.x, y: p.y }, false);
+    sfx.shadow();
+    state.shake = Math.max(state.shake, 6);
+    for (const t of targets.slice(0, 6)) {
+      spawnFx(FX_MODS.swordCombo, { x: t.x, y: t.y }, false);
+      spawnFx(FX_MODS.critHit, { x: t.x, y: t.y }, true);
+      t.freeze = Math.max(t.freeze, 2.0);
+      dealDamage(t, Math.round(evo.baseDmg * 1.35), "shadow");
+    }
+    return true;
+  }
+  if (evo.id === "evoArtillery") {
+    sfx.fireball();
+    state.shake = Math.max(state.shake, 6.5);
+    for (const t of targets.slice(0, 5)) {
+      spawnFx(FX_MODS.barrelExplosion, { x: t.x, y: t.y }, false);
+      spawnFx(FX_MODS.toxicPuddle, { x: t.x, y: t.y }, true);
+      const r = 64 * p.areaMult;
+      for (const e of state.enemies) {
+        if (!e.dead && Math.hypot(e.x - t.x, e.y - t.y) <= r) {
+          e.poison = Math.max(e.poison, 4.0);
+          dealDamage(e, evo.baseDmg, "fire");
+        }
+      }
+    }
+    return true;
+  }
+  if (evo.id === "evoStarFist") {
+    p.shield = Math.min(p.maxHp, p.shield + 25);
+    spawnFx(FX_MODS.groundPound, { x: p.x, y: p.y }, false);
+    spawnFx(FX_MODS.runeCircle, { x: p.x, y: p.y }, false);
+    sfx.holy();
+    state.shake = Math.max(state.shake, 6.5);
+    const r = 104 * p.areaMult;
+    for (const e of state.enemies) {
+      if (!e.dead && Math.hypot(e.x - p.x, e.y - p.y) <= r) {
+        dealDamage(e, evo.baseDmg, "holy");
+        dealDamage(e, Math.round(evo.baseDmg * 0.45), "arcane");
       }
     }
     return true;
@@ -3176,7 +3547,9 @@ function updateHud() {
 }
 
 function spellIconHtml(id, fallbackEmoji) {
-  return `<img class="spell-icon-img" src="${import.meta.env.BASE_URL}art/icons/${id}.png" alt="" onerror="this.outerHTML='<span class=\\'spell-icon\\'>${fallbackEmoji}</span>'" />`;
+  const def = SPELL_DEFS[id] || EVOLUTION_DEFS.find((e) => e.id === id);
+  const src = def?.iconImg ? `${import.meta.env.BASE_URL}${def.iconImg}` : `${import.meta.env.BASE_URL}art/icons/${id}.png`;
+  return `<img class="spell-icon-img" src="${src}" alt="" onerror="this.outerHTML='<span class=\\'spell-icon\\'>${fallbackEmoji}</span>'" />`;
 }
 
 function rebuildSpellBar() {
