@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

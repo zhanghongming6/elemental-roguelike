@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>元素秘境 · 244全特效肉鸽 (pixelfx + ZzFX)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="low-hp-vignette" class="low-hp-vignette hidden"></div>
+
+      <!-- Top HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top-stack">
+          <div class="hud-top">
+            <div class="hud-left">
+              <div class="hud-hero-wrap">
+                <div class="hud-portrait-box">
+                  <img id="hud-portrait" class="hud-portrait" alt="hero" />
+                  <span id="lv-text" class="lv-badge">LV.1</span>
+                </div>
+                <div class="hud-bars">
+                  <div class="bar-track hp-track">
+                    <div id="hp-trail" class="bar-fill hp-trail" style="width: 100%"></div>
+                    <div id="hp-fill" class="bar-fill hp-fill" style="width: 100%"></div>
+                    <div id="shield-fill" class="bar-fill shield-fill" style="width: 0%"></div>
+                    <span id="hp-text" class="bar-inline-val">120 / 120</span>
+                  </div>
+                  <div class="bar-track xp-track">
+                    <div id="xp-fill" class="bar-fill xp-fill" style="width: 0%"></div>
+                    <span id="xp-text" class="bar-inline-val xp-val">0 / 10</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-center">
+              <div id="timer-text" class="timer">00:00</div>
+              <div class="sub-stats">
+                <span title="波次">🌊<b id="wave-text">1</b></span>
+                <span title="击杀">💀<b id="kill-text">0</b></span>
+                <span class="pc-only-stat" title="元素反应">⚡<b id="react-text">0</b></span>
+                <span title="星尘">✨<b id="stardust-run-text">0</b></span>
+                <span title="金币">🪙<b id="gold-text">0</b></span>
+                <span id="boss-countdown" title="Boss倒计时">👑<b>45s</b></span>
+              </div>
+            </div>
+
+            <div class="hud-right">
+              <div id="gamepad-badge" class="status-chip hidden">🎮 手柄</div>
+              <button id="btn-weather" class="chip-btn pc-tool-btn" title="切换战场天气">🌦️ 天气:柔</button>
+              <button id="btn-grimoire" class="chip-btn gold-chip" title="打开 244 全特效魔典 (G)"><span class="btn-ico">📖</span><span class="btn-lbl"> 244特效</span></button>
+              <button id="btn-aim" class="chip-btn pc-tool-btn" title="切换瞄准模式 (Tab / 手柄Y)">🎯 瞄准</button>
+              <button id="btn-fullscreen" class="icon-btn pc-tool-btn" title="全屏 / 退出全屏">⛶</button>
+              <button id="btn-mute" class="icon-btn pc-tool-btn" title="开关音效">🔊</button>
+              <button id="btn-pause" class="icon-btn" title="暂停 / 设置 (P / Esc)">⏸</button>
+            </div>
+          </div>
+
+          <!-- Boss HP Bar (always tucked directly under top HUD) -->
+          <div id="boss-bar" class="boss-bar hidden">
+            <div class="boss-head">
+              <span id="boss-name">💀 远古巫妖王</span>
+              <span id="boss-hp-text">1000 / 1000</span>
+            </div>
+            <div class="boss-track">
+              <div id="boss-fill" class="boss-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- Void Portal Event Bar (slim, tucked directly under top HUD — never blocks hero!) -->
+          <div id="portal-bar" class="portal-bar hidden">
+            <div class="portal-head">
+              <span>🌀 虚空传送门</span>
+              <span id="portal-timer-text">30s · HP 470</span>
+            </div>
+            <div class="portal-track">
+              <div id="portal-fill" class="portal-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- Combo & Frenzy Pill -->
+          <div id="combo-pill" class="combo-pill hidden">🔥 <b id="combo-count">0</b> COMBO</div>
+        </div>
+
+        <!-- Bottom Spell Bar -->
+        <div class="hud-bottom">
+          <div id="spell-bar" class="spell-bar"></div>
+          <div class="dash-hint">
+            <span class="key-badge">左键/RT</span> <span>普攻</span>
+            <span class="key-badge">SPACE/A</span> <span id="dash-status">闪现就绪</span>
+            <span class="key-badge">Q</span> <span id="wild-status">244随机秘术</span>
+            <span class="key-badge">R</span> <span id="ult-status">奥义 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Virtual Touch Controls (Floating Left-Half Joystick + Cooldown Action Buttons) -->
+      <div id="touch-controls" class="hidden">
+        <div id="joy-area" class="joy-area">
+          <div id="joy-zone" class="joy-zone">
+            <div class="joy-base">
+              <div id="joy-knob" class="joy-knob"></div>
+            </div>
+          </div>
+        </div>
+        <div class="touch-actions">
+          <button id="tbtn-ult" class="tbtn tbtn-ult">
+            🌟<small>奥义</small>
+            <span id="tbtn-ult-cd" class="tbtn-cd">0%</span>
+          </button>
+          <button id="tbtn-wild" class="tbtn tbtn-wild">
+            🎲<small>秘术</small>
+            <span id="tbtn-wild-cd" class="tbtn-cd hidden"></span>
+          </button>
+          <button id="tbtn-dash" class="tbtn tbtn-dash">
+            ⚡<small>闪现</small>
+            <span id="tbtn-dash-cd" class="tbtn-cd hidden"></span>
+          </button>
+          <button id="tbtn-fire" class="tbtn tbtn-fire">🔥<small>普攻</small></button>
+        </div>
+      </div>
+
+      <!-- Sanctuary Hub (5.0 Main Lobby) -->
+      <div id="start-overlay" class="overlay">
+        <div class="modal start-modal hub-modal">
+          <div class="ribbon-banner crown-banner">
+            <span class="ribbon-text">秘境圣殿</span>
+          </div>
+          <div class="modal-body">
+            <div class="meta-bar">
+              <button id="btn-open-cloud" class="cloud-pill-btn" type="button">☁️ 云存档同步中...</button>
+              <div class="stardust-pill">✨ 星尘：<b id="meta-stardust-val">0</b></div>
+              <button id="btn-open-talents" class="talent-open-btn" type="button">🌟 天赋树</button>
+              <button id="btn-resume-checkpoint" class="gold-btn hidden" type="button">▶️ 继续上次战局</button>
+            </div>
+
+            <!-- 5-Tab Sanctuary Navigation -->
+            <div class="hub-tabs" id="hub-tabs">
+              <button class="hub-tab active" data-tab="play" type="button">🗺️ 出征</button>
+              <button class="hub-tab" data-tab="relics" type="button">🎒 法器</button>
+              <button class="hub-tab" data-tab="quests" type="button">📜 悬赏</button>
+              <button class="hub-tab" data-tab="bestiary" type="button">📖 图鉴</button>
+              <button class="hub-tab" data-tab="daily" type="button">🏆 每日榜</button>
+            </div>
+
+            <!-- Tab 1: Expedition (Modes + Chapters + Difficulty + Heroes + Launch) -->
+            <div id="hub-pane-play" class="hub-pane">
+              <div id="mode-row" class="mode-row"></div>
+              <div id="chapter-section">
+                <div class="hub-section-head">
+                  <span>选择秘境章节与难度</span>
+                  <div id="diff-row" class="diff-row"></div>
+                </div>
+                <div id="chapter-grid" class="chapter-grid"></div>
+              </div>
+              <div id="daily-banner-box" class="daily-banner-box hidden"></div>
+
+              <div class="hub-section-head">
+                <span>选择出战元素法师</span>
+                <span id="meta-records" class="meta-records">通关 0 次 · 最佳 00:00</span>
+              </div>
+              <div id="starter-grid" class="card-grid hero-grid"></div>
+
+              <div class="hub-launch-bar">
+                <div id="hub-loadout-summary" class="hub-loadout-summary">已配法器：余烬核心</div>
+                <button id="btn-start-run" class="gold-btn launch-cta-btn" type="button">⚔️ 开始出征</button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Relics Loadout -->
+            <div id="hub-pane-relics" class="hub-pane hidden">
+              <div class="hub-section-head">
+                <span>初始法器配装（最多携带 2 件进图，局内商人亦可购买）</span>
+                <span id="relic-equip-count" class="meta-records">已装备 1 / 2</span>
+              </div>
+              <div id="relic-grid" class="relic-grid"></div>
+            </div>
+
+            <!-- Tab 3: Quests & Achievements -->
+            <div id="hub-pane-quests" class="hub-pane hidden">
+              <div class="hub-section-head">
+                <span>悬赏任务与成就（达成即可一键领取星尘）</span>
+              </div>
+              <div id="quest-list" class="quest-list"></div>
+            </div>
+
+            <!-- Tab 4: Bestiary & 244 Grimoire -->
+            <div id="hub-pane-bestiary" class="hub-pane hidden">
+              <div class="hub-section-head">
+                <span>秘境怪物图鉴与 244 全特效魔典</span>
+                <button id="btn-hub-grimoire" class="chip-btn gold-chip" type="button">📖 打开 244 全特效魔典</button>
+              </div>
+              <div id="bestiary-grid" class="bestiary-grid"></div>
+            </div>
+
+            <!-- Tab 5: Daily Seeded Challenge Leaderboard -->
+            <div id="hub-pane-daily" class="hub-pane hidden">
+              <div id="daily-detail-card" class="daily-banner-box"></div>
+              <div class="hub-section-head">
+                <span>今日全服云端排行榜</span>
+                <button id="btn-refresh-lb" class="chip-btn" type="button">🔄 刷新榜单</button>
+              </div>
+              <div id="leaderboard-list" class="leaderboard-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloud Save & Account Sync Modal -->
+      <div id="cloud-overlay" class="overlay hidden">
+        <div class="modal compact-modal cloud-modal">
+          <div class="modal-body">
+            <h2>☁️ 云存档与跨设备同步</h2>
+            <div id="cloud-status-box" class="cloud-status-box">状态：检测中...</div>
+
+            <div class="settings-section">
+              <div class="settings-label">🔑 你的 6 位云同步码（换手机/电脑输入即可同步）</div>
+              <div class="cloud-code-row">
+                <code id="cloud-my-code" class="cloud-code-display">------</code>
+                <button id="btn-copy-code" class="chip-btn" type="button">📋 复制</button>
+                <button id="btn-sync-now" class="chip-btn gold-chip" type="button">☁️ 立即上传</button>
+              </div>
+              <div class="cloud-input-row">
+                <input id="input-sync-code" type="text" maxlength="8" placeholder="输入其他设备的 6 位同步码..." />
+                <button id="btn-pull-code" class="primary-btn" type="button">拉取档案</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <div class="settings-label">👤 账号密码绑定 / 登录（可选，永久防丢失）</div>
+              <div class="cloud-auth-grid">
+                <input id="input-cloud-user" type="text" maxlength="20" placeholder="用户名 (2~20位)" />
+                <input id="input-cloud-pass" type="password" maxlength="48" placeholder="密码 (4~48位)" />
+              </div>
+              <div class="btn-row" style="margin-top:8px">
+                <button id="btn-cloud-register" class="gold-btn" type="button">绑定 / 注册</button>
+                <button id="btn-cloud-login" class="primary-btn" type="button">登录已有账号</button>
+              </div>
+            </div>
+
+            <div id="cloud-msg" class="cloud-msg"></div>
+            <div class="btn-row" style="margin-top:10px">
+              <button id="btn-close-cloud" class="ghost-btn" type="button">返回圣殿</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wandering Merchant Shop Modal -->
+      <div id="shop-overlay" class="overlay hidden">
+        <div class="modal compact-modal shop-modal">
+          <div class="ribbon-banner crown-banner">
+            <span class="ribbon-text">流浪商人</span>
+          </div>
+          <div class="modal-body">
+            <div class="shop-gold-bar">当前金币：🪙 <b id="shop-gold-val">0</b></div>
+            <div id="shop-grid" class="shop-grid"></div>
+            <div class="btn-row" style="margin-top:12px">
+              <button id="btn-close-shop" class="primary-btn" type="button">继续战斗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elemental Shrine Risk/Reward Modal -->
+      <div id="shrine-overlay" class="overlay hidden">
+        <div class="modal compact-modal shrine-modal">
+          <div class="ribbon-banner crown-banner">
+            <span class="ribbon-text">元素祭坛</span>
+          </div>
+          <div class="modal-body">
+            <p class="subtitle">古老的秘境祭坛正在低语——选择一项契约，或谨慎离开</p>
+            <div id="shrine-grid" class="card-grid shrine-grid"></div>
+            <div class="btn-row" style="margin-top:10px">
+              <button id="btn-close-shrine" class="ghost-btn" type="button">转身离开</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 244-FX Grimoire Modal -->
+      <div id="grimoire-overlay" class="overlay hidden">
+        <div class="modal grimoire-modal">
+          <div class="grimoire-header">
+            <div>
+              <div class="badge gold">PIXELFX FULL ARCHIVE</div>
+              <h2 id="grimoire-title">244 全特效魔典</h2>
+            </div>
+            <button id="btn-close-grimoire" class="ghost-btn">返回战斗</button>
+          </div>
+          <div class="grimoire-toolbar">
+            <input id="grimoire-search" type="text" placeholder="支持中文或英文搜索：陨石 / 激光 / 斩击 / 黑洞 / meteor..." />
+            <div id="grimoire-cats" class="cat-pills"></div>
+          </div>
+          <div id="grimoire-list" class="grimoire-grid"></div>
+        </div>
+      </div>
+
+      <!-- Stardust Talent Tree Modal -->
+      <div id="talent-overlay" class="overlay hidden">
+        <div class="modal talent-modal">
+          <div class="grimoire-header">
+            <div>
+              <div class="badge gold">META PROGRESSION · 永久强化</div>
+              <h2>🌟 星尘天赋树</h2>
+            </div>
+            <div class="talent-head-actions">
+              <div class="stardust-pill">✨ 星尘：<b id="talent-stardust-val">0</b></div>
+              <button id="btn-reset-talents" class="ghost-btn">♻️ 一键洗点</button>
+              <button id="btn-close-talents" class="primary-btn">返回</button>
+            </div>
+          </div>
+          <div id="talent-grid" class="talent-grid"></div>
+        </div>
+      </div>
+
+      <!-- Level Up Overlay -->
+      <div id="levelup-overlay" class="overlay hidden">
+        <div class="modal levelup-modal">
+          <div class="ribbon-banner crown-banner">
+            <span id="levelup-badge" class="ribbon-text">LEVEL UP!</span>
+          </div>
+          <div class="modal-body">
+            <h2 id="levelup-title">选择一项强化</h2>
+            <div id="upgrade-grid" class="card-grid"></div>
+            <div class="levelup-footer">
+              <button id="btn-reroll" class="ghost-btn reroll-btn">🎲 刷新选项 (1)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory Choice Overlay (after defeating 3rd Boss) -->
+      <div id="victory-overlay" class="overlay hidden">
+        <div class="modal compact-modal victory-modal">
+          <div class="ribbon-banner crown-banner">
+            <span class="ribbon-text">秘境通关</span>
+          </div>
+          <div class="modal-body">
+            <h2>击败三大首领！</h2>
+            <p class="subtitle">你可以立即凯旋结算获得 1.5× 星尘加成，或继续挑战无尽狂暴模式！</p>
+            <div id="victory-stats" class="stats-grid"></div>
+            <div class="btn-row">
+              <button id="btn-victory-extract" class="gold-btn">🏆 凯旋结算 (×1.5 星尘)</button>
+              <button id="btn-victory-endless" class="ghost-btn">♾️ 继续无尽模式</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause & Grouped Settings Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="modal compact-modal pause-modal">
+          <div class="modal-body">
+            <h2>游戏暂停 & 设置</h2>
+            <div class="settings-section">
+              <div class="settings-label">📱 画质与帧率（控温护航）</div>
+              <div class="segmented-row">
+                <button id="btn-perf-eco" class="seg-btn" type="button">🍃 省电 30</button>
+                <button id="btn-perf-balanced" class="seg-btn" type="button">⚖️ 均衡 45</button>
+                <button id="btn-perf-high" class="seg-btn" type="button">⚡ 高帧 60</button>
+              </div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-label">💥 打击感与无障碍</div>
+              <div class="quick-settings-row">
+                <button id="btn-shake-pause" class="chip-btn" type="button">📳 震屏:中</button>
+                <button id="btn-flash-pause" class="chip-btn" type="button">✨ 闪光:正常</button>
+              </div>
+            </div>
+            <div class="settings-section">
+              <div class="settings-label">🎛️ 战场控制</div>
+              <div class="quick-settings-row">
+                <button id="btn-weather-pause" class="chip-btn" type="button">🌦️ 天气:柔</button>
+                <button id="btn-aim-pause" class="chip-btn" type="button">🎯 瞄准</button>
+                <button id="btn-fullscreen-pause" class="chip-btn" type="button">⛶ 全屏</button>
+                <button id="btn-mute-pause" class="chip-btn" type="button">🔊 音效</button>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-resume" class="primary-btn">继续战斗</button>
+              <button id="btn-open-grimoire-pause" class="ghost-btn">📖 244特效魔典</button>
+              <button id="btn-restart-pause" class="ghost-btn">重新开始</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="modal compact-modal gameover-modal">
+          <div id="gameover-banner" class="ribbon-banner skull-banner">
+            <span id="gameover-badge" class="ribbon-text">魔力耗尽</span>
+          </div>
+          <div class="modal-body">
+            <h2 id="gameover-title" class="gameover-sub">本局战绩结算</h2>
+            <div id="gameover-stats" class="stats-grid"></div>
+            <div class="btn-row">
+              <button id="btn-restart" class="primary-btn">⚔️ 再来一局</button>
+              <button id="btn-gameover-talents" class="gold-btn">🌟 星尘天赋树</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/game.js"></script>
+  </body>
+</html>
