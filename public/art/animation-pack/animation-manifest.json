@@ -1435,6 +1435,411 @@
           "loop": false
         }
       }
+    },
+    {
+      "id": "marsh_mireling",
+      "name": "毒囊沼蟾",
+      "english": "Mireling",
+      "image": "monsters/atlases/marsh_mireling.png",
+      "biome": "marsh",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "marsh_fungalmass",
+      "name": "疫孢菌兽",
+      "english": "Spore Carrier",
+      "image": "monsters/atlases/marsh_fungalmass.png",
+      "biome": "marsh",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "marsh_lanternleech",
+      "name": "毒灯环蛭",
+      "english": "Lantern Leech",
+      "image": "monsters/atlases/marsh_lanternleech.png",
+      "biome": "marsh",
+      "role": "flanker",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "marsh_rotmoth",
+      "name": "腐翅夜蛾",
+      "english": "Rot Moth",
+      "image": "monsters/atlases/marsh_rotmoth.png",
+      "biome": "marsh",
+      "role": "skirmisher",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "machine_drillcrawler",
+      "name": "钻岩铁鼹",
+      "english": "Drill Crawler",
+      "image": "monsters/atlases/machine_drillcrawler.png",
+      "biome": "machine",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "machine_sawautomaton",
+      "name": "轮锯机关人",
+      "english": "Saw Automaton",
+      "image": "monsters/atlases/machine_sawautomaton.png",
+      "biome": "machine",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "storm_thunderstag",
+      "name": "霆冠巨鹿",
+      "english": "Thunder Stag",
+      "image": "monsters/atlases/storm_thunderstag.png",
+      "biome": "storm",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "deep_angler",
+      "name": "深渊灯笼鱼",
+      "english": "Abyssal Angler",
+      "image": "monsters/atlases/deep_angler.png",
+      "biome": "deep",
+      "role": "chaser",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
+    },
+    {
+      "id": "deep_coralwalker",
+      "name": "珊瑚重锤",
+      "english": "Coral Walker",
+      "image": "monsters/atlases/deep_coralwalker.png",
+      "biome": "deep",
+      "role": "charger",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 8,
+      "rows": 4,
+      "pivot": [
+        40,
+        74
+      ],
+      "facing": "right",
+      "flipForLeft": true,
+      "animations": {
+        "move": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 2,
+          "frames": 8,
+          "fps": 15,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 8,
+          "fps": 9,
+          "loop": false
+        }
+      },
+      "category": "怪物"
     }
   ],
   "floors": [
@@ -1457,6 +1862,26 @@
       "image": "maps/terrain/void_rift_01.png",
       "size": 320,
       "biome": "void_rift"
+    },
+    {
+      "biome": "toxic_swamp",
+      "size": 320,
+      "image": "maps/terrain/toxic_swamp_01.png"
+    },
+    {
+      "biome": "clockwork_ruins",
+      "size": 320,
+      "image": "maps/terrain/clockwork_ruins_01.png"
+    },
+    {
+      "biome": "thunder_peak",
+      "size": 320,
+      "image": "maps/terrain/thunder_peak_01.png"
+    },
+    {
+      "biome": "sunken_city",
+      "size": 320,
+      "image": "maps/terrain/sunken_city_01.png"
     }
   ]
 }

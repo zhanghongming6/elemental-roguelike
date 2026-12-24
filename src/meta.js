@@ -258,6 +258,91 @@ export const HERO_CLASSES = [
       orbMid: "#818cf8",
     },
   },
+  // ---- Expansion-03A: 6 Brand-New 48-Frame Playable Classes ----
+  {
+    id: "ironmonk",
+    starterSpell: "holySmite",
+    name: "铁拳武僧",
+    title: "金刚破魔僧",
+    icon: "🥊",
+    portrait: "art/hero-ironmonk.png",
+    color: "#f59e0b",
+    tag: "体术 · 生命 +35",
+    passiveName: "金刚不坏",
+    passiveDesc: "最大生命 +35、伤害 +8%，每次击杀有 25% 概率获得 4 点护盾。",
+    bonuses: { maxHp: 35, dmgMult: 0.08, speedMult: 0.06, areaMult: 0.05, pickupMult: 0, critChance: 0.05 },
+    palette: { p: "#b45309", P: "#fbbf24", d: "#451a03", r: "#d97706", R: "#fde68a", b: "#292524", B: "#57534e", w: "#fef3c7", W: "#ffffff", orb: "#f59e0b", orbMid: "#d97706" },
+  },
+  {
+    id: "alchemist",
+    starterSpell: "fireTornado",
+    name: "瓶焰炼金师",
+    title: "爆燃调药师",
+    icon: "🧪",
+    portrait: "art/hero-alchemist.png",
+    color: "#fb923c",
+    tag: "炼金 · 范围 +18%",
+    passiveName: "连锁催化",
+    passiveDesc: "法术范围 +18%、拾取 +15%，元素反应与燃烧伤害额外提升。",
+    bonuses: { maxHp: 5, dmgMult: 0.08, speedMult: 0.03, areaMult: 0.18, pickupMult: 0.15, critChance: 0.04 },
+    palette: { p: "#9a3412", P: "#fb923c", d: "#431407", r: "#ea580c", R: "#fed7aa", b: "#1c1917", B: "#44403c", w: "#fde047", W: "#ffffff", orb: "#fb923c", orbMid: "#84cc16" },
+  },
+  {
+    id: "twinblade",
+    starterSpell: "chainLightning",
+    name: "夜行双刀",
+    title: "影刃刺客",
+    icon: "🗡️",
+    portrait: "art/hero-twinblade.png",
+    color: "#f43f5e",
+    tag: "影刃 · 移速 +12%",
+    passiveName: "瞬影连斩",
+    passiveDesc: "移速 +12%、暴击率 +12%，高速切入收割残血目标。",
+    bonuses: { maxHp: 0, dmgMult: 0.07, speedMult: 0.12, areaMult: 0, pickupMult: 0.1, critChance: 0.12 },
+    palette: { p: "#881337", P: "#fb7185", d: "#4c0519", r: "#e11d48", R: "#fda4af", b: "#18181b", B: "#3f3f46", w: "#ffe4e6", W: "#ffffff", orb: "#f43f5e", orbMid: "#9f1239" },
+  },
+  {
+    id: "ranger",
+    starterSpell: "poisonThorns",
+    name: "森语游侠",
+    title: "翡翠神射手",
+    icon: "🏹",
+    portrait: "art/hero-ranger.png",
+    color: "#34d399",
+    tag: "游侠 · 暴击 +9%",
+    passiveName: "林间追猎",
+    passiveDesc: "移速 +9%、暴击率 +9%、拾取范围 +20%，风筝拉扯游刃有余。",
+    bonuses: { maxHp: 5, dmgMult: 0.06, speedMult: 0.09, areaMult: 0.05, pickupMult: 0.2, critChance: 0.09 },
+    palette: { p: "#065f46", P: "#34d399", d: "#022c22", r: "#10b981", R: "#a7f3d0", b: "#1f2937", B: "#374151", w: "#d1fae5", W: "#ffffff", orb: "#34d399", orbMid: "#059669" },
+  },
+  {
+    id: "gunsmith",
+    starterSpell: "fireball",
+    name: "齿轮枪匠",
+    title: "发条火炮师",
+    icon: "⚙️",
+    portrait: "art/hero-gunsmith.png",
+    color: "#38bdf8",
+    tag: "机械 · 伤害 +12%",
+    passiveName: "重装火力",
+    passiveDesc: "法术伤害 +12%、暴击率 +7%，精准弹幕压制全屏怪物。",
+    bonuses: { maxHp: 10, dmgMult: 0.12, speedMult: 0.02, areaMult: 0.08, pickupMult: 0, critChance: 0.07 },
+    palette: { p: "#075985", P: "#38bdf8", d: "#0c4a6e", r: "#0284c7", R: "#bae6fd", b: "#1e293b", B: "#475569", w: "#fbbf24", W: "#ffffff", orb: "#38bdf8", orbMid: "#f59e0b" },
+  },
+  {
+    id: "astral",
+    starterSpell: "arcaneMissiles",
+    name: "星契召唤师",
+    title: "星灵契约者",
+    icon: "🌠",
+    portrait: "art/hero-astral.png",
+    color: "#e879f9",
+    tag: "召唤 · 范围 +16%",
+    passiveName: "星灵共鸣",
+    passiveDesc: "法术范围 +16%、生命 +10，奥义充能更快，召唤星穹之力轰炸战场。",
+    bonuses: { maxHp: 10, dmgMult: 0.06, speedMult: 0.04, areaMult: 0.16, pickupMult: 0.1, critChance: 0.06 },
+    palette: { p: "#701a75", P: "#e879f9", d: "#4a044e", r: "#c026d3", R: "#f5d0fe", b: "#1e1b4b", B: "#4338ca", w: "#fae8ff", W: "#ffffff", orb: "#e879f9", orbMid: "#818cf8" },
+  },
 ];
 
 export function getHeroClass(id) {
@@ -360,10 +445,11 @@ export function mergeCloudSave(localMeta, remoteSave) {
 
 export function isChapterUnlocked(meta, chapterIndex) {
   if (chapterIndex <= 0) return true;
-  const prevIds = ["ch1_shadow", "ch2_frost", "ch3_magma"];
+  const prevIds = ["ch1_shadow", "ch2_frost", "ch3_magma", "ch4_void", "ch5_swamp", "ch6_clockwork", "ch7_thunder"];
   const cleared = meta.clearedChapters || [];
   if (cleared.includes(prevIds[chapterIndex - 1])) return true;
-  return (meta.runs || 0) >= chapterIndex * 2;
+  // Allow unlocking any chapter cleanly via runs (or keep Expansion 03A accessible quickly)
+  return (meta.runs || 0) >= Math.min(chapterIndex, 4);
 }
 
 export function getTalentCost(def, currentLv) {

@@ -15,6 +15,8 @@ import {
   initAnimationPack,
   hasAnimatedEnemy,
   drawBiomeProps,
+  spawnSpriteFx,
+  drawSpriteFx,
   drawHero,
   drawEnemy,
   drawEnemyBullet,
@@ -774,6 +776,7 @@ function tryCastUltimate() {
     }
   } else if (p.classId === "lunar") {
     healPlayer(45);
+    spawnSpriteFx("arcane_strike", p.x, p.y, 1.4);
     for (const e of targets) {
       e.freeze = Math.max(e.freeze, 3.6);
       dealDamage(e, Math.round(78 * p.dmgMult), "shadow");
@@ -784,6 +787,57 @@ function tryCastUltimate() {
       const ty = p.y + Math.sin(ang) * 76;
       spawnFx(FX_MODS.blackHole, { x: tx, y: ty }, false);
       aoeSplash(tx, ty, 64 * p.areaMult, Math.round(92 * p.dmgMult), "#c4b5fd");
+    }
+  } else if (p.classId === "ironmonk") {
+    p.shield = Math.min(p.maxHp, p.shield + 90);
+    spawnSpriteFx("fire_burst", p.x, p.y, 1.5);
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      const tx = p.x + Math.cos(ang) * 68;
+      const ty = p.y + Math.sin(ang) * 68;
+      spawnSpriteFx("fire_burst", tx, ty, 1.0);
+      aoeSplash(tx, ty, 70 * p.areaMult, Math.round(105 * p.dmgMult), "#fbbf24");
+    }
+  } else if (p.classId === "alchemist") {
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      const tx = p.x + Math.cos(ang) * 78;
+      const ty = p.y + Math.sin(ang) * 78;
+      spawnSpriteFx("fire_burst", tx, ty, 1.2);
+      spawnFx(FX_MODS.sporeBurst, { x: tx, y: ty }, false);
+      aoeSplash(tx, ty, 68 * p.areaMult, Math.round(96 * p.dmgMult), "#fb923c");
+    }
+    for (const e of targets) { e.burn = Math.max(e.burn, 4.5); e.poison = Math.max(e.poison, 4.5); }
+  } else if (p.classId === "twinblade") {
+    for (let i = 0; i < Math.min(14, targets.length); i++) {
+      const e = targets[i];
+      spawnSpriteFx("arcane_strike", e.x, e.y, 0.9);
+      dealDamage(e, Math.round(115 * p.dmgMult), "electric");
+    }
+  } else if (p.classId === "ranger") {
+    healPlayer(35);
+    for (const e of targets) {
+      e.poison = Math.max(e.poison, 5.0);
+      e.freeze = Math.max(e.freeze, 2.0);
+      dealDamage(e, Math.round(86 * p.dmgMult), "nature");
+    }
+    spawnSpriteFx("arcane_strike", p.x, p.y, 1.3);
+  } else if (p.classId === "gunsmith") {
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2;
+      const tx = p.x + Math.cos(ang) * 84;
+      const ty = p.y + Math.sin(ang) * 84;
+      spawnSpriteFx("fire_burst", tx, ty, 1.15);
+      aoeSplash(tx, ty, 64 * p.areaMult, Math.round(102 * p.dmgMult), "#38bdf8");
+    }
+  } else if (p.classId === "astral") {
+    for (let i = 0; i < 4; i++) {
+      const ang = (i / 4) * Math.PI * 2;
+      const bx = p.x + Math.cos(ang) * 72;
+      const by = p.y + Math.sin(ang) * 72;
+      spawnSpriteFx("arcane_strike", bx, by, 1.15);
+      const fx = spawnFx(FX_MODS.blackHole, { x: bx, y: by }, false);
+      state.hazards.push({ kind: "blackHole", x: bx, y: by, vx: 0, vy: 0, radius: 68 * p.areaMult, dmg: Math.round(58 * p.dmgMult), element: "shadow", lv: 4, life: 3.6, tick: 0.1, tickInterval: 0.28, fx });
     }
   } else {
     spawnFx(FX_MODS.sporeBurst, { x: p.x, y: p.y }, false);
@@ -820,7 +874,7 @@ function spawnWorldEvent() {
 function spawnBiomeMechanic() {
   const p = state.player;
   if (!p) return;
-  const biome = state.chapter?.biome ?? 0;
+  const biome = state.runMode === "endless" ? Math.min(7, Math.floor((state.wave - 1) / 2)) : (state.chapter?.biome ?? 0);
   const ang = Math.random() * Math.PI * 2;
   const dist = 70 + Math.random() * 70;
   if (biome === 0) {
@@ -830,8 +884,16 @@ function spawnBiomeMechanic() {
     state.worldEvents.push({ kind: "campfire", isBiome: true, x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, radius: 44, life: 15 });
   } else if (biome === 2) {
     state.worldEvents.push({ kind: "lavaFissure", isBiome: true, x: p.x + Math.cos(ang) * (dist * 0.75), y: p.y + Math.sin(ang) * (dist * 0.75), radius: 40, life: 4.2, phase: "warn", warnTimer: 1.6, tick: 0 });
-  } else {
+  } else if (biome === 3) {
     state.worldEvents.push({ kind: "gravityWell", isBiome: true, x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, radius: 56, life: 12 });
+  } else if (biome === 4) {
+    state.worldEvents.push({ kind: "runeCircle", loopId: "venom_pool", label: "🌿 腐毒沼池 (冷却-35%)", tint: "#7eff78", isBiome: true, x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, radius: 46, life: 15 });
+  } else if (biome === 5) {
+    state.worldEvents.push({ kind: "runeCircle", loopId: "clockwork_orbit", label: "⚙️ 发条超频阵 (冷却-35%)", tint: "#fbbf24", isBiome: true, x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, radius: 46, life: 15 });
+  } else if (biome === 6) {
+    state.worldEvents.push({ kind: "lavaFissure", loopId: "storm_beacon", isBiome: true, x: p.x + Math.cos(ang) * (dist * 0.75), y: p.y + Math.sin(ang) * (dist * 0.75), radius: 44, life: 4.4, phase: "warn", warnTimer: 1.5, tick: 0 });
+  } else {
+    state.worldEvents.push({ kind: "gravityWell", loopId: "anemone_current", label: "🌊 深海漩流 (反应+45%)", tint: "#38d7bc", isBiome: true, x: p.x + Math.cos(ang) * dist, y: p.y + Math.sin(ang) * dist, radius: 58, life: 13 });
   }
 }
 
@@ -1059,6 +1121,19 @@ const MONSTER_POOL = [
   { type: "veil_wraith", biome: 3, role: "skirmisher", minWave: 2, hp: 56, speed: 38, dmg: 14, radius: 12, xp: 5, ranged: true },
   { type: "null_weaver", biome: 3, role: "charger", minWave: 2, hp: 76, speed: 40, dmg: 16, radius: 13, xp: 6 },
   { type: "void_medusa", biome: 3, role: "skirmisher", minWave: 3, hp: 96, speed: 35, dmg: 18, radius: 13, xp: 8, ranged: true },
+  // Expansion-03A Chapter 4: Toxic Swamp (毒沼森林)
+  { type: "marsh_mireling", biome: 4, role: "chaser", minWave: 1, hp: 40, speed: 38, dmg: 10, radius: 11, xp: 4 },
+  { type: "marsh_lanternleech", biome: 4, role: "flanker", minWave: 1, hp: 36, speed: 45, dmg: 10, radius: 11, xp: 4 },
+  { type: "marsh_rotmoth", biome: 4, role: "skirmisher", minWave: 2, hp: 50, speed: 39, dmg: 13, radius: 11, xp: 5, ranged: true },
+  { type: "marsh_fungalmass", biome: 4, role: "charger", minWave: 2, hp: 78, speed: 34, dmg: 16, radius: 13, xp: 7 },
+  // Expansion-03A Chapter 5: Clockwork Ruins (机械遗迹)
+  { type: "machine_sawautomaton", biome: 5, role: "chaser", minWave: 1, hp: 52, speed: 40, dmg: 13, radius: 12, xp: 5 },
+  { type: "machine_drillcrawler", biome: 5, role: "charger", minWave: 1, hp: 74, speed: 38, dmg: 16, radius: 13, xp: 6 },
+  // Expansion-03A Chapter 6: Thunder Peak (雷霆山巅)
+  { type: "storm_thunderstag", biome: 6, role: "charger", minWave: 1, hp: 76, speed: 44, dmg: 16, radius: 13, xp: 7 },
+  // Expansion-03A Chapter 7: Sunken City (深海沉城)
+  { type: "deep_angler", biome: 7, role: "chaser", minWave: 1, hp: 62, speed: 41, dmg: 15, radius: 12, xp: 6 },
+  { type: "deep_coralwalker", biome: 7, role: "charger", minWave: 1, hp: 92, speed: 34, dmg: 19, radius: 14, xp: 8 },
   // Classic Mix Fallback
   { type: "nb_magma_slime", minWave: 1, hp: 34, speed: 31, dmg: 9, radius: 11, xp: 2 },
   { type: "nb_ice_bat", minWave: 1, hp: 24, speed: 46, dmg: 8, radius: 10, xp: 2 },
@@ -1078,7 +1153,7 @@ function spawnEnemy(forcedType = null) {
   const y = p.y + Math.sin(angle) * dist;
 
   const w = state.wave;
-  const curBiome = state.runMode === "endless" ? Math.min(3, Math.floor((w - 1) / 2)) : (state.chapter?.biome ?? 0);
+  const curBiome = state.runMode === "endless" ? Math.min(7, Math.floor((w - 1) / 2)) : (state.chapter?.biome ?? 0);
   const biomeAvail = MONSTER_POOL.filter((m) => m.biome === curBiome && m.minWave <= w);
   const anyAvail = MONSTER_POOL.filter((m) => m.minWave <= w);
   // 80% native animated chapter monsters, 20% cross-biome mix for high variety
@@ -2791,7 +2866,7 @@ function render() {
   frame.oy = Math.floor(state.camY + sh.y);
 
   const biomeIdx = state.runMode === "endless"
-    ? Math.min(3, Math.floor((state.wave - 1) / 2))
+    ? Math.min(7, Math.floor((state.wave - 1) / 2))
     : (state.chapter?.biome ?? 0);
   renderFloor(bgBuf, LOW_W, LOW_H, frame.ox, frame.oy, biomeIdx);
   clearFrame(frame);
@@ -2844,7 +2919,7 @@ function render() {
     drawDeathGhost(dctx, state.deathGhosts[i], frame.ox, frame.oy, SCALE, state.time);
   }
 
-  // Draw crisp HD Nano Banana 3 heroes (4x4 animated sheets when available) & glowing monsters on displayCanvas!
+  // Draw crisp HD Nano Banana 3 heroes (48-frame sheets + 12-frame sprint) & animated monsters/bosses on displayCanvas!
   for (const a of nbActors) {
     if (a.isHero) {
       if (!drawAnimatedHero(dctx, state.player, frame.ox, frame.oy, SCALE, state.time)) {
@@ -2852,6 +2927,7 @@ function render() {
       }
     } else drawNbEnemy(dctx, a, frame.ox, frame.oy, SCALE, state.time);
   }
+  drawSpriteFx(dctx, frame.ox, frame.oy, SCALE, 0.016);
 
   // Crisp AI Telegraph overlays (Charger rush line + Skirmisher cast ring; readable even with reduceFlash)
   for (let i = 0; i < state.enemies.length; i++) {

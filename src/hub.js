@@ -65,6 +65,16 @@ const MONSTER_LABELS = {
   veil_wraith: "👻 帷幕怨灵",
   void_mantis: "🦗 裂隙镰螳",
   void_medusa: "🪼 虚空幽瞳水母",
+  // Expansion-03A: 9 New Animated Biome Monsters
+  marsh_mireling: "🐸 毒囊沼蟾",
+  marsh_fungalmass: "🍄 疫孢菌兽",
+  marsh_lanternleech: "🪱 毒灯环蛭",
+  marsh_rotmoth: "🦋 腐翅夜蛾",
+  machine_drillcrawler: "⚙️ 钻岩铁鼹",
+  machine_sawautomaton: "🤖 轮锯机关人",
+  storm_thunderstag: "🦌 霆冠巨鹿",
+  deep_angler: "🐟 深渊灯笼鱼",
+  deep_coralwalker: "🪸 珊瑚重锤",
 };
 
 export function createHubController({
@@ -274,9 +284,12 @@ export function createHubController({
       const isEq = equipped.has(r.id);
       const card = document.createElement("div");
       card.className = `relic-card${isEq ? " equipped" : ""}`;
+      const iconHtml = r.iconImg
+        ? `<img src="${import.meta.env.BASE_URL}${r.iconImg}" alt="${r.name}" style="width:24px;height:24px;image-rendering:pixelated;vertical-align:middle;margin-right:4px;" />`
+        : `${r.icon} `;
       card.innerHTML = `
         <div class="talent-top">
-          <div class="talent-name">${r.icon} ${r.name}</div>
+          <div class="talent-name">${iconHtml}${r.name}</div>
           <div class="talent-lv">${isEq ? "已装备" : isUnl ? "已拥有" : `${r.unlockCost} ✨`}</div>
         </div>
         <div class="talent-desc">${r.desc}</div>

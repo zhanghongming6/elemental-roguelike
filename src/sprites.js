@@ -1273,19 +1273,46 @@ export function drawNbEnemy(dctx, e, frameOx, frameOy, scale, time) {
 }
 
 // ---- 4x4 (16-Frame) & 6x6 (36-Frame) Animated Hero Sprite Sheet State Machine ----
-// ---- Complete Art Pack AnimationBank (20 Monsters + 9 Bosses + 4 Seamless Floors + 4 Loop FX + 16 Props) ----
+// ---- Complete Art Pack + Expansion-03A AnimationBank (29 Monsters + 9 Bosses + 8 Seamless Floors + 8 Loop FX + 32 Props + 2 Burst FX) ----
 let animationBank = null;
 const mapLoopImages = new Map(); // id -> { img, cols, rows, frames, fps, size }
+const spriteFxImages = new Map(); // id -> { img, frames, fps, size }
+const activeSpriteFx = []; // { id, x, y, age, scale }
 let propAtlasImg = null;
+let propAtlas03aImg = null;
+
+export function spawnSpriteFx(id, x, y, scale = 1) {
+  if (!spriteFxImages.has(id) || activeSpriteFx.length >= 24) return;
+  activeSpriteFx.push({ id, x, y, age: 0, scale });
+}
+
+export function drawSpriteFx(dctx, frameOx, frameOy, scale, dt = 0.016) {
+  if (activeSpriteFx.length === 0) return;
+  dctx.save();
+  dctx.imageSmoothingEnabled = false;
+  for (let i = activeSpriteFx.length - 1; i >= 0; i--) {
+    const f = activeSpriteFx[i];
+    const spec = spriteFxImages.get(f.id);
+    if (!spec) { activeSpriteFx.splice(i, 1); continue; }
+    f.age += dt;
+    const idx = Math.floor(f.age * spec.fps);
+    if (idx >= spec.frames) { activeSpriteFx.splice(i, 1); continue; }
+    const sx = (f.x - frameOx) * scale;
+    const sy = (f.y - frameOy) * scale;
+    const sz = 78 * f.scale;
+    dctx.drawImage(spec.img, idx * spec.size, 0, spec.size, spec.size, sx - sz / 2, sy - sz / 2, sz, sz);
+  }
+  dctx.restore();
+}
 
 export async function initAnimationPack(baseUrl = "./", isMobile = false) {
   try {
     const base = new URL(`${baseUrl}art/animation-pack/`, document.baseURI).href;
-    const res = await fetch(new URL("animation-manifest.json?v=6.0", base));
+    const res = await fetch(new URL("animation-manifest.json?v=7.0", base));
     if (!res.ok) throw new Error("Animation manifest HTTP " + res.status);
     const manifest = await res.json();
-    animationBank = new AnimationBank(base, manifest, { maxDecodedMB: isMobile ? 56 : 140 });
-    await Promise.allSettled([0, 1, 2, 3].map((i) => animationBank.loadFloor(i)));
+    animationBank = new AnimationBank(base, manifest, { maxDecodedMB: isMobile ? 64 : 180 });
+    await Promise.allSettled([0, 1, 2, 3, 4, 5, 6, 7].map((i) => animationBank.loadFloor(i)));
     animationBank.preload();
 
     const loops = [
@@ -1293,6 +1320,10 @@ export async function initAnimationPack(baseUrl = "./", isMobile = false) {
       { id: "ember_campfire", fps: 16 },
       { id: "magma_geyser", fps: 11 },
       { id: "rift_vortex", fps: 14 },
+      { id: "venom_pool", fps: 14 },
+      { id: "clockwork_orbit", fps: 16 },
+      { id: "storm_beacon", fps: 11 },
+      { id: "anemone_current", fps: 14 },
     ];
     for (const lp of loops) {
       const img = new Image();
@@ -1300,13 +1331,27 @@ export async function initAnimationPack(baseUrl = "./", isMobile = false) {
       img.onload = () => {
         mapLoopImages.set(lp.id, { img, cols: 8, rows: 2, frames: 16, fps: lp.fps, size: 144 });
       };
-      img.src = new URL(`maps/animated/${lp.id}.png?v=6.0`, base).href;
+      img.src = new URL(`maps/animated/${lp.id}.png?v=7.0`, base).href;
+    }
+
+    for (const fxId of ["fire_burst", "arcane_strike"]) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        spriteFxImages.set(fxId, { img, frames: 8, fps: 16, size: 96 });
+      };
+      img.src = new URL(`effects/${fxId}.png?v=7.0`, base).href;
     }
 
     const pImg = new Image();
     pImg.crossOrigin = "anonymous";
     pImg.onload = () => { propAtlasImg = pImg; };
-    pImg.src = new URL("maps/props/prop-atlas.png?v=6.0", base).href;
+    pImg.src = new URL("maps/props/prop-atlas.png?v=7.0", base).href;
+
+    const pImg03 = new Image();
+    pImg03.crossOrigin = "anonymous";
+    pImg03.onload = () => { propAtlas03aImg = pImg03; };
+    pImg03.src = new URL("maps/props/prop-atlas-03a.png?v=7.0", base).href;
   } catch (err) {
     console.warn("Animation pack fallback to legacy sprites:", err);
   }
@@ -1316,10 +1361,12 @@ export function hasAnimatedEnemy(key) {
   return !!animationBank?.has(key);
 }
 
-// Render deterministic, purely visual biome landmarks (pillars, pines, fossils, obelisks) from prop-atlas.png
+// Render deterministic, purely visual biome landmarks across all 8 chapters (prop-atlas.png + prop-atlas-03a.png)
 export function drawBiomeProps(dctx, frameOx, frameOy, scale, biomeIndex = 0) {
-  if (!propAtlasImg) return;
-  const bi = Math.max(0, Math.min(3, biomeIndex | 0));
+  const bi = Math.max(0, Math.min(7, biomeIndex | 0));
+  const atlas = bi >= 4 ? propAtlas03aImg : propAtlasImg;
+  const row = bi % 4;
+  if (!atlas) return;
   const cellW = 140;
   const viewW = dctx.canvas.width / scale;
   const viewH = dctx.canvas.height / scale;
@@ -1342,14 +1389,18 @@ export function drawBiomeProps(dctx, frameOx, frameOy, scale, biomeIndex = 0) {
       const sx = (wx - frameOx) * scale;
       const sy = (wy - frameOy) * scale;
       const drawSize = 52 * (scale / 2.5);
-      dctx.drawImage(propAtlasImg, col * 160, bi * 160, 160, 160, sx - drawSize / 2, sy - drawSize * 0.92, drawSize, drawSize);
+      dctx.drawImage(atlas, col * 160, row * 160, 160, 160, sx - drawSize / 2, sy - drawSize * 0.92, drawSize, drawSize);
     }
   }
   dctx.restore();
 }
 
-// ---- 8x6 (48-Frame) & 12-Frame Sprint Animated Hero Sprite Sheet State Machine ----
-const HERO_ANIM_IDS = ["storm", "venom", "pyro", "frost", "arcane", "holy", "lunar"];
+// ---- 8x6 (48-Frame) & 12-Frame Sprint Animated Hero Sprite Sheet State Machine (13 Heroes!) ----
+const HERO_ANIM_IDS = [
+  "storm", "venom", "pyro", "frost", "arcane", "holy", "lunar",
+  "alchemist", "astral", "gunsmith", "ironmonk", "ranger", "twinblade",
+];
+const HERO_SPRINT_IDS = new Set(["storm", "venom", "pyro", "frost", "arcane", "holy"]);
 const HERO_ANIM_CELL = 64;
 const heroAnimSheets = new Map(); // classId -> { img, white, cols, rows }
 const heroSprintSheets = new Map(); // classId -> { img, white, frames }
@@ -1377,9 +1428,9 @@ export function loadHeroAnimSheets(baseUrl = "./") {
         heroAnimSheets.set(id, { img, white: makeWhiteSheet(img), cols, rows });
       };
       img.onerror = () => {};
-      img.src = `${baseUrl}art/heroes/${id}-sheet.png?v=6.0`;
+      img.src = `${baseUrl}art/heroes/${id}-sheet.png?v=7.0`;
     }
-    if (id !== "lunar" && !heroSprintSheets.has(id)) {
+    if (HERO_SPRINT_IDS.has(id) && !heroSprintSheets.has(id)) {
       const simg = new Image();
       simg.crossOrigin = "anonymous";
       simg.onload = () => {
@@ -1387,7 +1438,7 @@ export function loadHeroAnimSheets(baseUrl = "./") {
         heroSprintSheets.set(id, { img: simg, white: makeWhiteSheet(simg), frames });
       };
       simg.onerror = () => {};
-      simg.src = `${baseUrl}art/heroes/run12/${id}-sprint-64.png?v=6.0`;
+      simg.src = `${baseUrl}art/heroes/run12/${id}-sprint-64.png?v=7.0`;
     }
   }
 }
@@ -1579,7 +1630,7 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     dctx.fill();
     dctx.stroke();
     dctx.setLineDash([]);
-    const lp = mapLoopImages.get("arcane_brazier");
+    const lp = mapLoopImages.get(ev.loopId || "arcane_brazier");
     if (lp) {
       const idx = Math.floor(time * lp.fps) % lp.frames;
       const c = idx % lp.cols, rr = Math.floor(idx / lp.cols);
@@ -1589,8 +1640,8 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     }
     dctx.font = '800 10px "Segoe UI", "Microsoft YaHei", sans-serif';
     dctx.textAlign = "center";
-    dctx.fillStyle = "#a8ecff";
-    dctx.fillText("⚡ 奥术阵 (冷却-35%)", sx, sy - r - 6);
+    dctx.fillStyle = ev.tint || "#a8ecff";
+    dctx.fillText(ev.label || "⚡ 奥术阵 (冷却-35%)", sx, sy - r - 6);
   } else if (ev.kind === "campfire") {
     dctx.fillStyle = "rgba(255, 148, 62, 0.18)";
     dctx.beginPath();
@@ -1628,7 +1679,7 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     dctx.beginPath();
     dctx.arc(sx, sy, r, 0, Math.PI * 2);
     dctx.stroke();
-    const lp = mapLoopImages.get("magma_geyser");
+    const lp = mapLoopImages.get(ev.loopId || "magma_geyser");
     if (lp && active) {
       const idx = Math.floor(time * lp.fps) % lp.frames;
       const c = idx % lp.cols, rr = Math.floor(idx / lp.cols);
@@ -1641,7 +1692,7 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     dctx.beginPath();
     dctx.arc(sx, sy, r, 0, Math.PI * 2);
     dctx.fill();
-    dctx.strokeStyle = "rgba(224, 138, 255, 0.85)";
+    dctx.strokeStyle = ev.tint || "rgba(224, 138, 255, 0.85)";
     dctx.lineWidth = 2.5;
     dctx.setLineDash([12, 8]);
     dctx.lineDashOffset = time * 45;
@@ -1649,7 +1700,7 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     dctx.arc(sx, sy, r * 0.75, 0, Math.PI * 2);
     dctx.stroke();
     dctx.setLineDash([]);
-    const lp = mapLoopImages.get("rift_vortex");
+    const lp = mapLoopImages.get(ev.loopId || "rift_vortex");
     if (lp) {
       const idx = Math.floor(time * lp.fps) % lp.frames;
       const c = idx % lp.cols, rr = Math.floor(idx / lp.cols);
@@ -1659,8 +1710,8 @@ export function drawWorldEvent(dctx, ev, frameOx, frameOy, scale, time) {
     }
     dctx.font = '800 10px "Segoe UI", "Microsoft YaHei", sans-serif';
     dctx.textAlign = "center";
-    dctx.fillStyle = "#e9c2ff";
-    dctx.fillText("🌌 重力奇点 (反应+45%)", sx, sy - r - 6);
+    dctx.fillStyle = ev.tint || "#e9c2ff";
+    dctx.fillText(ev.label || "🌌 重力奇点 (反应+45%)", sx, sy - r - 6);
   }
   dctx.restore();
 }
