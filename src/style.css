@@ -2144,3 +2144,241 @@ h2 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
   .shrine-grid { grid-template-columns: 1fr !important; }
   .cloud-auth-grid { flex-direction: column; }
 }
+
+/* ============================================================================
+   UI KIT 01 — 古金秘境 UI 套件 01 (#101522 Obsidian / #DBB477 Antique Gold / #38D7BC Jade)
+   ============================================================================ */
+:root {
+  --uikit-bg: #101522;
+  --uikit-gold: #dbb477;
+  --uikit-jade: #38d7bc;
+}
+
+/* 1. Responsive Title / Sanctuary Background (PC Widescreen + Mobile Portrait) */
+#start-overlay {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(16, 21, 34, 0.25), rgba(8, 11, 20, 0.78)),
+    url("/pixelfx/art/ui-kit/menu-background-pc.png") center / cover no-repeat !important;
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  #start-overlay {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(16, 21, 34, 0.2), rgba(8, 11, 20, 0.76)),
+      url("/pixelfx/art/ui-kit/menu-background-mobile.png") center / cover no-repeat !important;
+  }
+}
+
+/* 2. Official Sanctuary Menu Logo */
+.hub-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin: -34px auto 4px;
+  pointer-events: none;
+}
+
+.hub-logo {
+  height: clamp(64px, 11vh, 108px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85));
+}
+
+.hub-hidden-ribbon {
+  display: none !important;
+}
+
+/* 3. Dialog Panels & Title Strip */
+.modal {
+  background: rgba(16, 21, 34, 0.88) !important;
+  border: 24px solid transparent !important;
+  border-image: url("/pixelfx/art/ui-kit/dialog-panel.png") 48 fill / 24px stretch !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(219, 180, 119, 0.22) !important;
+}
+
+.ribbon-banner {
+  background-image: url("/pixelfx/art/ui-kit/title-strip.png") !important;
+  width: min(320px, 80vw);
+  height: 58px;
+  margin: -28px auto 8px;
+}
+
+.ribbon-text {
+  margin-top: 2px;
+  color: #fff6dc;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 4px #090d16, 0 0 10px rgba(219, 180, 119, 0.55);
+}
+
+/* 4. Sanctuary Navigation Tabs (menu-normal / menu-selected / menu-disabled) */
+.hub-tab {
+  background: transparent !important;
+  border: 10px solid transparent !important;
+  border-image: url("/pixelfx/art/ui-kit/menu-normal.png") 24 fill / 10px stretch !important;
+  border-radius: 0 !important;
+  color: #d6cba8 !important;
+  padding: 5px 6px !important;
+  text-shadow: 0 1px 2px #090d16;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.hub-tab:hover {
+  filter: brightness(1.14);
+}
+
+.hub-tab.active {
+  border-image: url("/pixelfx/art/ui-kit/menu-selected.png") 24 fill / 10px stretch !important;
+  color: #fff8df !important;
+  filter: drop-shadow(0 0 10px rgba(56, 215, 188, 0.4));
+}
+
+.hub-tab:disabled {
+  border-image: url("/pixelfx/art/ui-kit/menu-disabled.png") 24 fill / 10px stretch !important;
+  opacity: 0.65;
+}
+
+/* 5. Skill / Hero / Relic / Talent Cards (skill-card.png) */
+.choice-card,
+.talent-card,
+.relic-card {
+  background: rgba(16, 21, 34, 0.72) !important;
+  border: 16px solid transparent !important;
+  border-image: url("/pixelfx/art/ui-kit/skill-card.png") 42 fill / 16px stretch !important;
+  border-radius: 0 !important;
+  padding: 6px 8px !important;
+}
+
+.choice-card.selected,
+.relic-card.equipped,
+.choice-card:hover,
+.talent-card:hover {
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(56, 215, 188, 0.38));
+}
+
+.choice-card.evo-card,
+.talent-card.maxed {
+  filter: drop-shadow(0 0 12px rgba(219, 180, 119, 0.65));
+}
+
+/* 6. Primary / Gold / Launch / Square Icon Buttons */
+.primary-btn,
+.gold-btn,
+.launch-cta-btn,
+.talent-open-btn,
+.talent-buy-btn {
+  background: transparent !important;
+  border: 10px solid transparent !important;
+  border-image: url("/pixelfx/art/ui-kit/dialog-primary.png") 22 fill / 10px stretch !important;
+  border-radius: 0 !important;
+  color: #fff9e6 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 3px rgba(8, 10, 18, 0.9) !important;
+  padding: 5px 16px !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+}
+
+.ghost-btn,
+.cloud-pill-btn {
+  background: rgba(16, 21, 34, 0.85) !important;
+  border: 1.5px solid rgba(219, 180, 119, 0.55) !important;
+  color: #f3e6c8 !important;
+}
+
+.icon-btn {
+  background: url("/pixelfx/art/ui-kit/button-square.png") center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+#btn-pause {
+  background: url("/pixelfx/art/ui-kit/pause.png") center / contain no-repeat !important;
+  color: transparent !important;
+  font-size: 0 !important;
+}
+
+/* 7. In-Game Top HUD Portrait Frame, Meter Frame & Spell Slots */
+.hud-portrait-box {
+  background: url("/pixelfx/art/ui-kit/portrait-frame.png") center / contain no-repeat !important;
+  padding: 6px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.hud-bars {
+  background: url("/pixelfx/art/ui-kit/meter-frame.png") center / 100% 100% no-repeat !important;
+  padding: 8px 12px !important;
+  border-radius: 6px;
+}
+
+.spell-slot {
+  background: url("/pixelfx/art/ui-kit/slot.png") center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px !important;
+}
+
+.spell-slot.evo {
+  background: url("/pixelfx/art/ui-kit/slot-selected.png") center / contain no-repeat !important;
+  filter: drop-shadow(0 0 8px rgba(56, 215, 188, 0.65));
+}
+
+/* 8. Mobile & Tablet Virtual Joystick & Tactile Action Buttons */
+.joy-base {
+  background: url("/pixelfx/art/ui-kit/joystick-base.png") center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0.82;
+}
+
+.joy-knob {
+  background: url("/pixelfx/art/ui-kit/joystick-knob.png") center / contain no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tbtn {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  text-shadow: 0 2px 4px #000 !important;
+}
+
+.tbtn-fire {
+  background-image: url("/pixelfx/art/ui-kit/attack.png") !important;
+}
+
+.tbtn-dash {
+  background-image: url("/pixelfx/art/ui-kit/dash.png") !important;
+}
+
+.tbtn-wild {
+  background-image: url("/pixelfx/art/ui-kit/skill-arcane.png") !important;
+}
+
+.tbtn-ult {
+  background-image: url("/pixelfx/art/ui-kit/cooldown-ring.png"), url("/pixelfx/art/ui-kit/skill-holy.png") !important;
+}
+
+@media (max-width: 768px) {
+  .modal {
+    border-width: 16px !important;
+    border-image-width: 16px !important;
+  }
+  .hub-logo-wrap {
+    margin: -22px auto 2px;
+  }
+  .hub-logo {
+    height: 58px;
+  }
+  .choice-card,
+  .talent-card,
+  .relic-card {
+    border-width: 12px !important;
+    border-image-width: 12px !important;
+  }
+}
